@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="布日古德 · MIT License">
+<title>MIT License · 布日古德</title>
+<style>
+:root{
+  --ink:#edf3ec; --sub:#94aa9c; --a1:#4ec98a; --a2:#e9b44c;
+  --glass:rgba(11,20,15,.58); --glass-line:rgba(255,255,255,.13);
+  --radius:22px;
+  --shadow:0 30px 64px -32px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  color:var(--ink); background:#060a08; padding:34px 22px 80px;
+  overflow-x:hidden; color-scheme:dark;
+}
+.bg{position:fixed;inset:-3%;z-index:-2;background:#0a1310;transform:none}
+.scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,10,7,.55),rgba(5,10,7,.70) 45%,rgba(5,10,7,.84))}
+.dawn{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(720px 380px at 1% 84%,rgba(233,180,76,.10),transparent 70%),
+             radial-gradient(940px 480px at 15% 106%,rgba(78,201,138,.09),transparent 72%)}
+.glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25)}
+.wrap{width:min(860px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;
+  border-radius:11px;font-size:12.5px;text-decoration:none;color:#cfd6ee;
+  border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);
+  transition:border-color .25s,color .25s,transform .25s}
+.back:hover{color:#fff;border-color:rgba(78,201,138,.6);transform:translateX(-3px)}
+.hero{padding:32px 34px 28px}
+.tagline{font-size:11px;letter-spacing:5px;color:var(--sub);margin-bottom:14px}
+.hero h1{font-size:28px;letter-spacing:3px;font-weight:800;text-shadow:0 2px 22px rgba(0,0,0,.7)}
+.hero p{margin-top:12px;font-size:13.5px;line-height:1.95;color:#d7e8da}
+.block{padding:28px 32px 30px}
+.block h2{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;
+  letter-spacing:5px;color:var(--sub);margin-bottom:20px}
+.block h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
+pre{font-family:Consolas,Menlo,monospace;font-size:12.5px;line-height:2;
+  color:#d7e8da;white-space:pre-wrap;word-break:break-word}
+.note{font-size:11.5px;line-height:1.9;color:var(--sub);margin-top:14px}
+.copy{font-size:11px;color:var(--sub);opacity:.75;text-align:center}
+@media(max-width:820px){.hero,.block{padding:24px 20px 26px}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="scrim"></div><div class="dawn"></div>
+<div class="wrap">
+  <a class="back" href="index.html">← 返回主页</a>
+  <header class="hero glass">
+    <div class="tagline">OPEN SOURCE · 开源协议</div>
+    <h1>MIT License</h1>
+    <p>本站与 form_decoder_v3p 功能以 MIT 协议开源，可自由使用、修改与再发布，只需保留版权声明。</p>
+  </header>
+  <section class="block glass">
+    <h2>LICENSE TEXT · 协议全文</h2>
+<pre>MIT License
+
+Copyright (c) 2026 布日古德 (Burugude)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+    <p class="note">仓库中同时保留纯文本版本的 <code>LICENSE</code> 文件，离线包内也自带一份。</p>
+  </section>
+  <p class="copy">© 2026 布日古德 · MIT License</p>
+</div>
+</body>
+</html>

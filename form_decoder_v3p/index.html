@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="form_decoder_v3p · 蒙古文形态解码模型">
+<title>form_decoder_v3p · 蒙古文形态解码</title>
+<style>
+:root{
+  --ink:#edf3ec; --sub:#94aa9c; --a1:#4ec98a; --a2:#e9b44c;
+  --glass:rgba(11,20,15,.58); --glass-line:rgba(255,255,255,.13);
+  --radius:22px;
+  --shadow:0 30px 64px -32px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  color:var(--ink); background:#060a08; padding:34px 22px 80px;
+  overflow-x:hidden; color-scheme:dark;
+}
+.bg{position:fixed;inset:-3%;z-index:-2;background:url("bg-night.jpg") center 46%/cover no-repeat;transform:scale(1.06)}
+.scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,10,7,.55),rgba(5,10,7,.70) 45%,rgba(5,10,7,.84))}
+.dawn{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(720px 380px at 1% 84%,rgba(233,180,76,.10),transparent 70%),
+             radial-gradient(940px 480px at 15% 106%,rgba(78,201,138,.09),transparent 72%)}
+.mongol-deco{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:-1;
+  pointer-events:none;writing-mode:vertical-rl;font-family:"Mongolian Baiti",serif;
+  font-size:74px;letter-spacing:12px;color:var(--a2);opacity:.045;user-select:none}
+.glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25)}
+.wrap{width:min(940px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px}
+
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;
+  border-radius:11px;font-size:12.5px;text-decoration:none;color:#cfd6ee;
+  border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);
+  transition:border-color .25s,color .25s,transform .25s}
+.back:hover{color:#fff;border-color:rgba(78,201,138,.6);transform:translateX(-3px)}
+
+.hero{padding:34px 34px 30px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(420px circle at 0% 20%,rgba(78,201,138,.16),transparent 68%);pointer-events:none}
+.hero>*{position:relative}
+.tagline{font-size:11px;letter-spacing:5px;color:var(--sub);margin-bottom:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:10.5px;letter-spacing:1px;padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(233,180,76,.35);color:var(--a2);background:rgba(233,180,76,.08)}
+.badge.green{border-color:rgba(78,201,138,.35);color:#a8e0c0;background:rgba(78,201,138,.08)}
+.hero h1{font-size:29px;letter-spacing:2px;font-weight:800;text-shadow:0 2px 22px rgba(0,0,0,.7)}
+.hero h1 small{display:inline-block;margin-left:10px;font-size:12px;font-weight:600;letter-spacing:1px;
+  color:#a8e0c0;vertical-align:middle}
+.hero p{margin-top:12px;font-size:14px;line-height:1.95;color:#d7e8da;max-width:720px}
+
+.block{padding:28px 32px 30px}
+.block h2{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;
+  letter-spacing:5px;color:var(--sub);margin-bottom:20px}
+.block h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
+
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.metric{padding:16px 10px;text-align:center;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.metric b{display:block;font-size:22px;font-weight:800;
+  background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;
+  background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.metric span{display:block;margin-top:6px;font-size:11px;line-height:1.5;color:var(--sub)}
+
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dl{padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:10px}
+.dl-title{font-size:14px;font-weight:700;color:#e7f2d6}
+.dl-desc{font-size:11.5px;line-height:1.8;color:var(--sub)}
+.dl-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:11px;text-decoration:none;font-size:12px;font-weight:700;
+  color:#07130c;background:linear-gradient(135deg,var(--a1),var(--a2));
+  box-shadow:0 12px 26px -14px rgba(78,201,138,.75)}
+.dl.ghost .dl-btn{background:rgba(255,255,255,.06);color:#cfe6d6;
+  border:1px solid rgba(255,255,255,.14);box-shadow:none}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);border-left:2px solid rgba(78,201,138,.75)}
+.step b{display:block;font-size:13px;margin-bottom:6px;color:#e7f2d6}
+.step span{font-size:11.5px;line-height:1.8;color:var(--sub)}
+
+.demo{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.sample{flex:none;width:118px;height:174px;display:grid;place-items:center;border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22)}
+.sample img{max-width:64px;max-height:150px;filter:brightness(1.9) contrast(1.15)}
+.demo-body{flex:1;min-width:240px}
+.demo-body p{font-size:12.5px;line-height:2;color:#c8dccd}
+.demo-body code{font-family:Consolas,Menlo,monospace;font-size:12px;color:#a8e0c0}
+pre{margin-top:14px;padding:14px 16px;border-radius:12px;overflow-x:auto;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.09);
+  font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.9;color:#cfe6d6}
+.note{margin-top:14px;font-size:11.5px;line-height:1.9;color:var(--sub)}
+.license-note{font-size:11.5px;line-height:1.9;color:var(--sub);text-align:center}
+.license-note a{color:#a8e0c0;text-decoration:none;border-bottom:1px solid rgba(78,201,138,.45)}
+.signature{position:fixed;right:28px;bottom:22px;z-index:3;pointer-events:none;text-align:right;
+  font-size:10.5px;line-height:1.9;letter-spacing:1.4px;color:rgba(237,243,236,.30)}
+.signature span{display:block}
+@media(max-width:820px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .dl-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero,.block{padding:24px 20px 26px}
+  .hero h1{font-size:23px}
+  .signature{position:static;margin:22px 0 0;text-align:right;font-size:9px}
+  .mongol-deco{font-size:52px;right:4px;opacity:.035}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="scrim"></div><div class="dawn"></div>
+<div class="mongol-deco" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</div>
+
+<div class="wrap">
+  <a class="back" href="home.html">← 返回主页</a>
+
+  <header class="hero glass">
+    <div class="tagline">FEATURE · 蒙古文识别</div>
+    <div class="badges">
+      <span class="badge">MIT License</span>
+      <span class="badge green">离线可用</span>
+      <span class="badge green">权重可下载</span>
+    </div>
+    <h1>form_decoder_v3p <small>形态解码模型</small></h1>
+    <p>把蒙古文单词图像还原成 Unicode 文字，并逐个标出字母在词首、词中、词尾或独立位置的写法。针对短词、小字与真实截图做了专项优化。</p>
+  </header>
+
+  <section class="block glass">
+    <h2>DOWNLOAD · 下载</h2>
+    <div class="dl-grid">
+      <div class="dl">
+        <div class="dl-title">完整离线包 · form_decoder_v3p.zip</div>
+        <div class="dl-desc">28.1 MB · 含权重、识别网页、依赖模块、示例图与 MIT 协议。下载解压后即可在本机运行。</div>
+        <a class="dl-btn" href="form_decoder_v3p.zip" download>↓ 下载完整包</a>
+      </div>
+      <div class="dl ghost">
+        <div class="dl-title">仅模型权重 · best.pt</div>
+        <div class="dl-desc">30.1 MB · PyTorch 权重，已内置 token 词表。适合已有代码、只想更新模型的场景。</div>
+        <a class="dl-btn" href="outputs/form_decoder_v3p/best.pt" download>↓ 下载权重</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block glass">
+    <h2>USAGE · 使用</h2>
+    <div class="steps">
+      <div class="step"><b>01 · 下载并解压</b><span>拿到完整包后解压，进入 form_decoder_v3p 目录。</span></div>
+      <div class="step"><b>02 · 准备环境</b><span>需要 Python 3.12，安装 torch / flask / pillow / numpy。</span></div>
+      <div class="step"><b>03 · 启动识别</b><span>运行 decode_app.py，浏览器打开 127.0.0.1:7862，上传竖排单词图。</span></div>
+    </div>
+<pre># Windows（PowerShell / CMD）
+py -3.12 -m pip install torch flask pillow numpy
+cd form_decoder_v3p
+python decode_app.py
+# 浏览器打开 http://127.0.0.1:7862</pre>
+    <p class="note">页面本身是静态展示；识别在本地完成，图片不会上传到任何服务器。示例按钮可直接加载包内的 sample.png。</p>
+  </section>
+
+  <section class="block glass">
+    <h2>TEST RESULTS · 实测</h2>
+    <div class="metrics">
+      <div class="metric"><b>70.5%</b><span>单词 24px<br>完整匹配</span></div>
+      <div class="metric"><b>71.2%</b><span>单词 34px<br>完整匹配</span></div>
+      <div class="metric"><b>79.5%</b><span>整页 32px<br>词准确率</span></div>
+      <div class="metric"><b>70.0%</b><span>整页 20px<br>小字</span></div>
+      <div class="metric"><b>22.1%</b><span>真实截图<br>词表命中</span></div>
+    </div>
+    <p class="note">同一套测试集、同一套前后处理；对比上一版，24px 单词从 19.5% 提升到 70.5%，整页小字从 1.1% 提升到 70.0%。</p>
+  </section>
+
+  <section class="block glass">
+    <h2>HOW IT WORKS · 流程</h2>
+    <div class="steps">
+      <div class="step"><b>01 · 竖排输入</b><span>上传竖排蒙古文单词图，推理时旋转为横排时间步，与训练保持一致。</span></div>
+      <div class="step"><b>02 · 形态解码</b><span>CRNN + CTC 输出「字母 + 位置形态」token，保留 NNBSP / MVS / FVS 原样。</span></div>
+      <div class="step"><b>03 · 无损还原</b><span>按 token 还原 Unicode 文字，并展示每个字母的词首 / 词中 / 词尾 / 独立形。</span></div>
+    </div>
+  </section>
+
+  <section class="block glass">
+    <h2>DEMO · 示例</h2>
+    <div class="demo">
+      <div class="sample"><img src="data/dataset/images/sample.png" alt="蒙古文单词示例图"></div>
+      <div class="demo-body">
+        <p>模型权重 <code>outputs/form_decoder_v3p/best.pt</code> 已随目录一起复制，可在本地启动识别网页：</p>
+<pre>cd form_decoder_v3p
+python decode_app.py
+# 打开 http://127.0.0.1:7862</pre>
+        <p class="note">静态托管页只展示能力；实际识别需要本地 Python 环境（torch / flask / pillow / numpy）。示例按钮会加载目录里的 <code>sample.png</code>。</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="license-note">本项目以 <a href="license.html">MIT License</a> 开源 · Copyright © 2026 布日古德 · 可自由使用与修改，请保留版权声明。</p>
+
+  <div class="signature" aria-hidden="true">
+    <span>清晨的草原，从一行代码开始</span>
+    <span>把复杂留给代码，把辽阔留给用户</span>
+  </div>
+</div>
+</body>
+</html>

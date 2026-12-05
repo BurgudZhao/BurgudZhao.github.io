@@ -1,0 +1,13 @@
+{
+  "best_epoch": 4,
+  "test": {
+    "samples": 0,
+    "token_error_rate": 0.0,
+    "exact": 0.0
+  },
+  "test_word": {
+    "samples": 1210,
+    "token_error_rate": 0.04559576023391813,
+    "exact": 0.731404958677686
+  }
+}

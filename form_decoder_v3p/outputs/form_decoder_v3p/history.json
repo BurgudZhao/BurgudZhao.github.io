@@ -1,0 +1,82 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.29169044238430375,
+    "phrase": {
+      "samples": 600,
+      "token_error_rate": 0.05700424499696786,
+      "exact": 0.77
+    },
+    "word": {
+      "samples": 600,
+      "token_error_rate": 0.05179646179099033,
+      "exact": 0.7066666666666667
+    },
+    "score": 0.7383333333333333,
+    "seconds": 450.1
+  },
+  {
+    "epoch": 2,
+    "loss": 0.2161672263381309,
+    "phrase": {
+      "samples": 600,
+      "token_error_rate": 0.04851425106124924,
+      "exact": 0.8216666666666667
+    },
+    "word": {
+      "samples": 600,
+      "token_error_rate": 0.049790260806128035,
+      "exact": 0.7066666666666667
+    },
+    "score": 0.7641666666666667,
+    "seconds": 156.3
+  },
+  {
+    "epoch": 3,
+    "loss": 0.1988369314120059,
+    "phrase": {
+      "samples": 600,
+      "token_error_rate": 0.04972710733778047,
+      "exact": 0.8
+    },
+    "word": {
+      "samples": 600,
+      "token_error_rate": 0.049607878898413275,
+      "exact": 0.7116666666666667
+    },
+    "score": 0.7558333333333334,
+    "seconds": 151.8
+  },
+  {
+    "epoch": 4,
+    "loss": 0.18944208127542206,
+    "phrase": {
+      "samples": 600,
+      "token_error_rate": 0.0430563978168587,
+      "exact": 0.8516666666666667
+    },
+    "word": {
+      "samples": 600,
+      "token_error_rate": 0.04997264271384279,
+      "exact": 0.7133333333333334
+    },
+    "score": 0.7825,
+    "seconds": 152.0
+  },
+  {
+    "epoch": 5,
+    "loss": 0.18410893025197364,
+    "phrase": {
+      "samples": 600,
+      "token_error_rate": 0.04265211239134829,
+      "exact": 0.8516666666666667
+    },
+    "word": {
+      "samples": 600,
+      "token_error_rate": 0.05070217034470181,
+      "exact": 0.7116666666666667
+    },
+    "score": 0.7816666666666667,
+    "seconds": 162.9
+  }
+]

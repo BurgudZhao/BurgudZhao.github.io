@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="布日古德 · 草原儿女 · 赤诚之心">
+<title>布日古德 · 草原儿女</title>
+<style>
+/* ============================================================
+   0. 设计变量 —— 草原配色：草绿 + 暖金
+   ============================================================ */
+:root{
+  --ink:#edf3ec;
+  --sub:#94aa9c;
+  --a1:#4ec98a;      /* 草绿 */
+  --a2:#e9b44c;      /* 暖金 */
+
+  --glass:rgba(11, 20, 15, .58);
+  --glass-line:rgba(255, 255, 255, .13);
+  --radius:22px;
+  --shadow:0 30px 64px -32px rgba(0, 0, 0, .95),
+           inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html, body{ min-height:100%; }
+
+body{
+  font-family:"PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  color:var(--ink);
+  background:#060a08;
+  padding:44px 24px;
+  overflow-x:hidden;
+}
+
+/* ============================================================
+   1. 背景：夜景草原 + 压暗遮罩
+   ============================================================ */
+.bg{
+  position:fixed; inset:-3%;
+  z-index:-2;
+  background:url("bg-night.jpg") center 42% / cover no-repeat;
+  transform:translate(0, 0) scale(1.06);
+  transition:transform .5s cubic-bezier(.22, .61, .36, 1);
+  will-change:transform;
+}
+.scrim{
+  position:fixed; inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(100deg,
+      rgba(5,10,7,.82) 0%,
+      rgba(5,10,7,.64) 26%,
+      rgba(5,10,7,.24) 58%,
+      rgba(5,10,7,.18) 100%),
+    linear-gradient(180deg,
+      rgba(5,10,7,.42) 0%,
+      rgba(5,10,7,0) 24%,
+      rgba(5,10,7,0) 74%,
+      rgba(5,10,7,.34) 100%);
+}
+
+/* 晨曦：只在左侧与地平线透出一点绿金，夜里不刺眼 */
+.dawn{
+  position:fixed; inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(720px 380px at 1% 84%, rgba(233,180,76,.11), transparent 70%),
+    radial-gradient(940px 480px at 15% 106%, rgba(78,201,138,.10), transparent 72%);
+}
+body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
+@keyframes dawnBreath{ from{ opacity:.62; } to{ opacity:1; } }
+
+/* 蒙古文极淡装饰（传统竖排） */
+.mongol-deco{
+  position:fixed;
+  right:16px; top:50%;
+  transform:translateY(-50%);
+  z-index:-1;
+  pointer-events:none;
+  writing-mode:vertical-rl;
+  font-family:"Mongolian Baiti", "Noto Sans Mongolian", serif;
+  font-size:74px;
+  letter-spacing:12px;
+  color:var(--a2);
+  opacity:.045;
+  white-space:nowrap;
+  user-select:none;
+}
+
+/* 右下角签名：像水印一样 */
+.signature{
+  position:fixed;
+  right:28px; bottom:22px;
+  z-index:3;
+  pointer-events:none;
+  text-align:right;
+  font-size:10.5px;
+  line-height:1.9;
+  letter-spacing:1.4px;
+  color:rgba(237,243,236,.30);
+  text-shadow:0 1px 8px rgba(0,0,0,.85);
+}
+.signature span{ display:block; }
+.signature span + span{ font-size:10px; opacity:.72; letter-spacing:1px; }
+
+/* 底部专注进度线 */
+.focus{
+  position:fixed;
+  left:28px; bottom:22px;
+  z-index:3;
+  width:210px;
+  pointer-events:none;
+  opacity:.62;
+}
+.focus-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:6px;
+  font-size:10px;
+  letter-spacing:1px;
+  color:rgba(212,228,215,.85);
+}
+.focus-track{
+  height:2px;
+  border-radius:2px;
+  background:rgba(255,255,255,.13);
+  overflow:hidden;
+}
+.focus-fill{
+  display:block;
+  height:100%;
+  width:62.5%;
+  border-radius:2px;
+  background:linear-gradient(90deg, var(--a1), var(--a2));
+  box-shadow:0 0 10px rgba(78,201,138,.55);
+}
+
+/* ============================================================
+   2. 三栏骨架
+   ============================================================ */
+.app{
+  width:min(1340px, 100%);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:300px 332px minmax(0, 1fr);
+  grid-template-areas:"profile daily content";
+  gap:24px;
+  align-items:start;
+}
+
+.glass{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px) saturate(1.25);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+}
+
+/* ============================================================
+   3. 左栏：个人信息
+   ============================================================ */
+.profile{
+  grid-area:profile;
+  position:sticky;
+  top:44px;
+  padding:34px 28px 26px;
+  text-align:center;
+}
+
+.avatar{
+  width:86px; height:86px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  display:grid; place-items:center;
+  font-size:34px; font-weight:800; color:#fff;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 18px 40px -12px rgba(78,201,138,.7),
+             inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.profile h1{
+  font-size:26px;
+  letter-spacing:3px;
+  font-weight:800;
+  text-shadow:0 2px 20px rgba(0,0,0,.7);
+}
+.role{
+  margin-top:9px;
+  color:#a8e0c0;
+  font-size:14px;
+  letter-spacing:4px;
+  text-indent:2px;      /* 补偿末字后的字距，取字距的一半 */
+  font-weight:600;
+}
+.hint{
+  margin-top:9px;
+  font-size:11.5px;
+  color:var(--sub);
+  opacity:.82;
+  letter-spacing:2.5px;
+  text-indent:1.25px;
+}
+
+.divider{
+  height:1px;
+  margin:24px 0 22px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+}
+
+.motto{
+  font-size:15px;
+  line-height:1.9;
+  font-weight:600;
+  color:#e7f2d6;
+  letter-spacing:.5px;
+}
+.motto small{
+  display:block;
+  margin-top:10px;
+  font-size:11.5px;
+  font-weight:400;
+  color:var(--sub);
+  letter-spacing:1.6px;
+}
+
+/* 数据 */
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px 8px;
+  margin-top:26px;
+}
+.stat{ text-align:center; }
+/* 固定行高：让「21」和「呼伦贝尔」两列数值、标签严格对齐 */
+.stat b{
+  display:block;
+  height:28px;
+  line-height:28px;
+  font-size:20px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  color:#fff;
+  text-shadow:0 0 20px rgba(78,201,138,.6);
+}
+.stat b.long{
+  font-size:16px;
+  letter-spacing:1px;
+  text-indent:1px;          /* 补偿末字右侧多出的字距 */
+  text-shadow:0 0 16px rgba(78,201,138,.5);
+}
+.stat span{
+  display:block;
+  height:16px;
+  line-height:16px;
+  font-size:11px;
+  color:var(--sub);
+  letter-spacing:.8px;
+  text-indent:.4px;
+}
+
+/* 社交 */
+.social{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:9px;
+  margin-top:26px;
+}
+.social a{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 8px;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:13px;
+  color:#d7e8da;
+  border:1px solid rgba(255,255,255,.11);
+  background:rgba(255,255,255,.04);
+  transition:transform .26s, border-color .26s, color .26s, box-shadow .26s;
+}
+.social a .ico{
+  display:inline-flex;
+  align-items:center;
+  color:#9fdcb8;
+  transition:color .26s;
+}
+.social a:hover{
+  color:#fff;
+  border-color:rgba(78,201,138,.62);
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px -12px rgba(78,201,138,.55);
+}
+.social a:hover .ico{ color:var(--a1); }
+
+/* 简介入口 */
+.about-link{
+  display:inline-block;
+  margin-top:14px;
+  font-size:11.5px;
+  letter-spacing:1.5px;
+  color:var(--sub);
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  padding-bottom:1px;
+  transition:color .25s, border-color .25s;
+}
+.about-link:hover{
+  color:var(--a1);
+  border-bottom-color:rgba(78,201,138,.6);
+}
+
+/* ============================================================
+   3.5 中栏：日常区
+   ============================================================ */
+.daily{
+  grid-area:daily;
+  position:sticky;
+  top:44px;
+  padding:20px 20px 18px;
+}
+
+.daily-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.daily-title{
+  font-size:11.5px;
+  letter-spacing:5px;
+  color:var(--sub);
+  text-indent:2.5px;
+}
+
+.refresh{
+  width:28px; height:28px;
+  display:grid; place-items:center;
+  padding:0;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);
+  color:#9fdcb8;
+  cursor:pointer;
+  transition:transform .3s, border-color .25s, color .25s, background .25s;
+}
+.refresh:hover{
+  border-color:rgba(78,201,138,.6);
+  color:var(--a1);
+  background:rgba(78,201,138,.1);
+}
+.refresh.spin{ animation:spin .7s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* 时钟 */
+.clock-time{
+  font-size:33px;
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:1px;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 26px rgba(78,201,138,.45);
+}
+.clock-time small{
+  font-size:14px;
+  font-weight:600;
+  opacity:.5;
+  letter-spacing:0;
+}
+.clock-date{
+  margin-top:7px;
+  font-size:11.5px;
+  color:var(--sub);
+  letter-spacing:1.2px;
+}
+
+.daily-body{ display:block; }
+.daily-col > * + *{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+
+/* 天气 */
+.weather{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);
+}
+.wx-temp{
+  font-size:24px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  flex:none;
+  color:#fff;
+}
+.wx-info{ min-width:0; }
+.wx-desc{
+  font-size:12.5px;
+  color:#d7e8da;
+  font-weight:600;
+}
+.wx-meta{
+  margin-top:3px;
+  font-size:10.5px;
+  color:var(--sub);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* 日历 */
+.cal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:9px;
+}
+.cal-title{
+  font-size:12px;
+  color:#c8dccd;
+  letter-spacing:1px;
+}
+.cal-nav{ display:flex; gap:5px; }
+.cal-nav button{
+  width:22px; height:22px;
+  display:grid; place-items:center;
+  padding:0;
+  border-radius:7px;
+  border:1px solid rgba(255,255,255,.1);
+  background:transparent;
+  color:var(--sub);
+  font-size:13px;
+  line-height:1;
+  cursor:pointer;
+  transition:border-color .2s, color .2s;
+}
+.cal-nav button:hover{ border-color:rgba(78,201,138,.55); color:var(--a1); }
+
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7, 1fr);
+  gap:2px;
+  text-align:center;
+}
+.cal-grid .wd{
+  font-size:10px;
+  color:var(--sub);
+  opacity:.55;
+  padding-bottom:5px;
+}
+.cal-grid .d{
+  font-size:11.5px;
+  padding:5px 0;
+  border-radius:7px;
+  color:#c8dccd;
+  font-variant-numeric:tabular-nums;
+}
+.cal-grid .d.mute{ color:rgba(148,170,156,.25); }
+.cal-grid .d.today{
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  color:#07130c;
+  font-weight:800;
+  box-shadow:0 6px 16px -6px rgba(78,201,138,.8);
+}
+
+/* 文章 */
+.art-head{
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--sub);
+  margin-bottom:9px;
+}
+.art-list{ list-style:none; }
+.art-list li{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 0;
+  border-bottom:1px dashed rgba(255,255,255,.07);
+}
+.art-list li:last-child{ border-bottom:none; }
+.art-list a{
+  color:#c8dccd;
+  text-decoration:none;
+  font-size:12px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  transition:color .2s;
+}
+.art-list a:hover{ color:var(--a1); }
+.art-list time{
+  font-size:10px;
+  color:var(--sub);
+  opacity:.7;
+  flex:none;
+}
+.art-empty{
+  font-size:11.5px;
+  color:var(--sub);
+  opacity:.8;
+  border-bottom:none !important;
+}
+.art-empty a{
+  color:#9fdcb8;
+  font-size:11.5px;
+}
+
+/* 轻量时间标签 */
+.moment-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:11px;
+}
+.moment{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border-radius:999px;
+  border:1px solid rgba(233,180,76,.22);
+  background:rgba(233,180,76,.06);
+  color:#e8dcc0;
+  font-size:10px;
+  letter-spacing:.4px;
+  white-space:nowrap;
+}
+.moment::before{
+  content:"";
+  width:4px; height:4px;
+  border-radius:50%;
+  background:var(--a2);
+  box-shadow:0 0 6px rgba(233,180,76,.7);
+}
+
+/* 草原环境音开关：分贝条做氛围反馈 */
+.ambient{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  padding:9px 12px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);
+  color:var(--sub);
+  font-family:inherit;
+  font-size:11px;
+  letter-spacing:.8px;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .25s, color .25s, background .25s;
+}
+.ambient:hover{
+  border-color:rgba(78,201,138,.45);
+  color:#d7e8da;
+}
+.ambient.on{
+  color:#a8e0c0;
+  border-color:rgba(78,201,138,.45);
+  background:rgba(78,201,138,.08);
+}
+.ambient .eq{
+  display:flex;
+  align-items:flex-end;
+  gap:2px;
+  height:12px;
+  flex:none;
+}
+.ambient .eq i{
+  width:2px; height:4px;
+  border-radius:2px;
+  background:currentColor;
+  opacity:.75;
+}
+.ambient .eq i:nth-child(2){ height:9px; }
+.ambient .eq i:nth-child(3){ height:6px; }
+.ambient .eq i:nth-child(4){ height:11px; }
+.ambient.on .eq i{ animation:eqWave 1.1s ease-in-out infinite alternate; }
+.ambient.on .eq i:nth-child(2){ animation-delay:.16s; }
+.ambient.on .eq i:nth-child(3){ animation-delay:.32s; }
+.ambient.on .eq i:nth-child(4){ animation-delay:.48s; }
+@keyframes eqWave{ from{ height:3px; } to{ height:12px; } }
+
+/* ============================================================
+   4. 右栏：功能
+   ============================================================ */
+.content{
+  grid-area:content;
+  padding-top:6px;
+}
+
+.sec{
+  display:flex; align-items:center; gap:14px;
+  font-size:12px;
+  letter-spacing:5px;
+  color:var(--sub);
+  margin-bottom:20px;
+}
+.sec::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg, rgba(255,255,255,.18), transparent);
+}
+
+/* ============================================================
+   5. 功能卡：蒙古语语音教程
+   ============================================================ */
+.feature{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  padding:24px;
+  border-radius:20px;
+  text-decoration:none;
+  color:inherit;
+  background:rgba(11, 18, 14, .62);
+  border:1px solid rgba(255,255,255,.14);
+  border-top:2px solid rgba(78,201,138,.9);
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.9),
+             inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  transition:transform .3s, border-color .3s, box-shadow .3s;
+}
+.feature:hover{
+  transform:translateY(-4px);
+  border-color:rgba(78,201,138,.5);
+  box-shadow:0 32px 64px -26px rgba(0,0,0,.95),
+             0 0 0 1px rgba(78,201,138,.22);
+}
+
+.feature-cover{
+  width:168px; height:168px;
+  flex:none;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.85);
+}
+.feature-cover img{
+  display:block;
+  width:100%; height:100%;
+  object-fit:cover;
+}
+
+.feature-body{
+  flex:1;
+  min-width:0;
+}
+.feature-body h3{
+  font-size:20px;
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:9px;
+}
+.feature-body p{
+  font-size:12.5px;
+  line-height:1.85;
+  color:#c8dccd;
+  margin-bottom:15px;
+}
+
+.tags{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.tag{
+  font-size:10.5px;
+  padding:3px 9px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.17);
+  background:rgba(255,255,255,.06);
+  color:#cfe6d6;
+}
+
+.feature-go{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:11px 22px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:#07130c;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 14px 30px -14px rgba(78,201,138,.75);
+  white-space:nowrap;
+  transition:filter .25s;
+}
+.feature:hover .feature-go{ filter:brightness(1.08); }
+.feature + .feature{ margin-top:18px; }
+
+
+/* ============================================================
+   6. 响应式
+   ============================================================ */
+/* 中屏：左+中 并排，功能区横跨整行；日常区内部转两列 */
+@media (max-width:1180px){
+  .app{
+    grid-template-columns:300px minmax(0, 1fr);
+    grid-template-areas:
+      "profile daily"
+      "content content";
+  }
+  .daily-body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 26px;
+    align-items:start;
+  }
+}
+
+@media (max-width:900px){
+  body{ padding:28px 16px; }
+  .app{
+    grid-template-columns:1fr;
+    grid-template-areas:"profile" "daily" "content";
+    gap:22px;
+  }
+  .profile{
+    position:static;
+    padding:30px 22px 24px;
+  }
+  .daily{ position:static; }
+  .daily-body{ display:block; }
+  .stats{ margin-top:22px; }
+  .social{ margin-top:22px; }
+
+  .feature{
+    flex-wrap:wrap;
+    gap:16px;
+    padding:16px;
+  }
+  .feature-cover{ width:84px; height:84px; border-radius:13px; }
+  .feature-body h3{ font-size:16px; letter-spacing:1px; margin-bottom:6px; }
+  .feature-body p{ font-size:11.5px; margin-bottom:12px; }
+  .feature-go{
+    width:100%;
+    justify-content:center;
+    padding:10px;
+  }
+}
+
+@media (max-width:420px){
+  .profile h1{ font-size:22px; }
+}
+
+@media (max-width:640px){
+  /* 移动端改为随文档流排在末尾，避免悬浮层压住正文 */
+  .focus{
+    position:static;
+    width:auto;
+    margin:18px 16px 0;
+    opacity:.5;
+  }
+  .signature{
+    position:static;
+    margin:10px 16px 30px;
+    font-size:9px;
+    letter-spacing:.8px;
+  }
+  .mongol-deco{ font-size:52px; right:4px; letter-spacing:8px; opacity:.035; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .bg{ transition:none; transform:none; }
+  .social a{ transition:none; }
+  .social a:hover{ transform:none; }
+  .feature{ transition:none; }
+  .feature:hover{ transform:none; }
+  .refresh.spin{ animation:none; }
+  body.ambient-on .dawn,
+  .ambient.on .eq i{ animation:none; }
+}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="scrim"></div>
+<div class="dawn"></div>
+<div class="mongol-deco" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</div>
+
+<div class="app">
+
+  <!-- ==================== 左：个人信息 ==================== -->
+  <aside class="profile glass">
+    <div class="avatar">布</div>
+    <h1>布日古德</h1>
+    <p class="role">草原儿女</p>
+    <p class="hint">赤诚之心</p>
+
+    <div class="divider"></div>
+
+    <p class="motto">“把复杂留给代码，<br>把旷野留给人心。”<small>—— 布日古德</small></p>
+
+    <div class="stats">
+      <div class="stat"><b>21</b><span>年龄</span></div>
+      <div class="stat"><b class="long">呼伦贝尔</b><span>地区</span></div>
+    </div>
+
+    <nav class="social" aria-label="社交链接">
+      <a href="https://space.bilibili.com/3546895980955727" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+               stroke="currentColor" stroke-width="2.1"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.6 2.6 9.4 5.4M17.4 2.6 14.6 5.4"/>
+            <rect x="2.2" y="5.4" width="19.6" height="15.2" rx="4.6"/>
+            <path d="M8 11v3.4M16 11v3.4"/>
+          </svg>
+        </span>哔哩哔哩
+      </a>
+    </nav>
+
+    <a class="about-link" href="about.html">个人简介 →</a>
+    <a class="about-link" href="license.html">MIT 协议 →</a>
+  </aside>
+
+  <!-- ==================== 中：日常区 ==================== -->
+  <aside class="daily glass">
+    <div class="daily-head">
+      <span class="daily-title">DAILY · 日常</span>
+      <button class="refresh" id="refresh" type="button" title="强制刷新" aria-label="强制刷新">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12a8 8 0 1 1-2.6-5.9"/>
+          <path d="M20 3.5V8h-4.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="daily-body">
+      <div class="daily-col">
+        <!-- 时间 -->
+        <div class="clock">
+          <div class="clock-time" id="clockTime">--:--</div>
+          <div class="clock-date" id="clockDate">加载中…</div>
+        </div>
+
+        <!-- 天气 -->
+        <div class="weather" id="weather">
+          <span class="wx-temp" id="wxTemp">--°</span>
+          <div class="wx-info">
+            <div class="wx-desc" id="wxDesc">获取中…</div>
+            <div class="wx-meta" id="wxMeta">呼伦贝尔</div>
+          </div>
+        </div>
+
+        <!-- 草原环境音 -->
+        <button class="ambient" id="ambient" type="button" aria-pressed="false">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="ambient-text">开启草原环境音</span>
+        </button>
+      </div>
+
+      <div class="daily-col">
+        <!-- 日历 -->
+        <div class="cal">
+          <div class="cal-head">
+            <span class="cal-title" id="calTitle">—</span>
+            <div class="cal-nav">
+              <button id="calPrev" type="button" aria-label="上个月">‹</button>
+              <button id="calNext" type="button" aria-label="下个月">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="moment-tags" aria-label="今日时刻">
+            <span class="moment">06:30 草原日出</span>
+            <span class="moment">早八</span>
+            <span class="moment">Morning Coding</span>
+          </div>
+        </div>
+
+        <!-- 文章 -->
+        <div class="art">
+          <div class="art-head">文章</div>
+          <ul class="art-list" id="artList"></ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 右：功能 ==================== -->
+  <main class="content">
+    <p class="sec">FEATURES · 功能</p>
+
+    <a class="feature" href="蒙古语语音教程/学习页面.html" target="_blank" rel="noopener">
+      <div class="feature-cover">
+        <img src="蒙古语语音教程/封面.jpg" alt="蒙古语语音教程封面">
+      </div>
+      <div class="feature-body">
+        <h3>蒙古语语音教程</h3>
+        <p>29 课 · 383 段语音与书写视频，从元音到拼读。</p>
+        <div class="tags">
+          <span class="tag">语音</span>
+          <span class="tag">书写视频</span>
+          <span class="tag">29 课</span>
+        </div>
+      </div>
+      <span class="feature-go">开始学习 →</span>
+    </a>
+
+    <a class="feature" href="form_decoder_v3p/index.html" target="_blank" rel="noopener">
+      <div class="feature-cover">
+        <img src="form_decoder_v3p/封面.jpg" alt="form_decoder_v3p 封面">
+      </div>
+      <div class="feature-body">
+        <h3>蒙古文形态解码</h3>
+        <p>form_decoder_v3p · 模型可下载、本地离线使用；单词图像还原文字与逐字母形态。</p>
+        <div class="tags">
+          <span class="tag">形态解码</span>
+          <span class="tag">模型下载</span>
+          <span class="tag">MIT 开源</span>
+        </div>
+      </div>
+      <span class="feature-go">查看详情 →</span>
+    </a>
+  </main>
+
+</div>
+
+<!-- 页脚氛围层 -->
+<div class="focus" aria-hidden="true">
+  <div class="focus-label"><span>今日专注 2.5h</span><span>62%</span></div>
+  <div class="focus-track"><span class="focus-fill"></span></div>
+</div>
+<div class="signature" aria-hidden="true">
+  <span>清晨的草原，从一行代码开始</span>
+  <span>把复杂留给代码，把辽阔留给用户</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var bg = document.getElementById('bg');
+
+  var isTouch = window.matchMedia('(hover: none)').matches;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 背景视差 ---------- */
+  var ticking = false, lastX = 0, lastY = 0;
+
+  function renderParallax() {
+    var x = lastX / window.innerWidth  - .5;
+    var y = lastY / window.innerHeight - .5;
+    bg.style.transform = 'translate(' + (-x * 18).toFixed(1) + 'px,' +
+                                       (-y * 12).toFixed(1) + 'px) scale(1.06)';
+    ticking = false;
+  }
+
+  if (!isTouch && !reduceMotion) {
+    document.addEventListener('mousemove', function (e) {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(renderParallax);
+      }
+    });
+  }
+
+  /* ============================================================
+     日常区
+     ============================================================ */
+  var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  /* ---------- 时间 ---------- */
+  var elTime = document.getElementById('clockTime');
+  var elDate = document.getElementById('clockDate');
+
+  function tickClock() {
+    var d = new Date();
+    elTime.innerHTML = pad(d.getHours()) + ':' + pad(d.getMinutes()) +
+                       '<small>:' + pad(d.getSeconds()) + '</small>';
+    elDate.textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' +
+                         d.getDate() + '日 · 星期' + WEEK[d.getDay()];
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  /* ---------- 日历 ---------- */
+  var calTitle = document.getElementById('calTitle');
+  var calGrid  = document.getElementById('calGrid');
+  var calYear  = new Date().getFullYear();
+  var calMonth = new Date().getMonth();
+
+  function renderCal() {
+    var now = new Date();
+    var first = new Date(calYear, calMonth, 1).getDay();
+    var days  = new Date(calYear, calMonth + 1, 0).getDate();
+    var prev  = new Date(calYear, calMonth, 0).getDate();
+    var isNow = (now.getFullYear() === calYear && now.getMonth() === calMonth);
+
+    calTitle.textContent = calYear + '年' + (calMonth + 1) + '月';
+
+    var html = '';
+    for (var w = 0; w < 7; w++) html += '<span class="wd">' + WEEK[w] + '</span>';
+    for (var i = first - 1; i >= 0; i--) html += '<span class="d mute">' + (prev - i) + '</span>';
+    for (var d = 1; d <= days; d++) {
+      var cls = 'd' + (isNow && d === now.getDate() ? ' today' : '');
+      html += '<span class="' + cls + '">' + d + '</span>';
+    }
+    var tail = (7 - (first + days) % 7) % 7;
+    for (var k = 1; k <= tail; k++) html += '<span class="d mute">' + k + '</span>';
+
+    calGrid.innerHTML = html;
+  }
+  renderCal();
+
+  document.getElementById('calPrev').addEventListener('click', function () {
+    if (--calMonth < 0) { calMonth = 11; calYear--; }
+    renderCal();
+  });
+  document.getElementById('calNext').addEventListener('click', function () {
+    if (++calMonth > 11) { calMonth = 0; calYear++; }
+    renderCal();
+  });
+
+  /* ---------- 天气 ----------
+     主源：uapis.cn（免密钥，2 积分/次，需 http(s) 环境）
+     备源：open-meteo（免密钥，支持 file:// 打开）
+     ------------------------------------ */
+  var WX_CITY = '呼伦贝尔';
+  var WX_TTL  = 10 * 60 * 1000;          // 缓存 10 分钟，节省接口额度
+  var wxTemp = document.getElementById('wxTemp');
+  var wxDesc = document.getElementById('wxDesc');
+  var wxMeta = document.getElementById('wxMeta');
+  var wxBox  = document.getElementById('weather');
+
+  function paintWeather(d) {
+    wxTemp.textContent = Math.round(d.temperature) + '°';
+    wxDesc.textContent = d.weather || '—';
+
+    var line = d.city || WX_CITY;
+    if (typeof d.feels_like === 'number') {
+      line += ' · 体感 ' + Math.round(d.feels_like) + '°';
+    }
+    wxMeta.textContent = line;
+
+    var tip = [d.province, d.city, d.weather];
+    if (typeof d.humidity === 'number') tip.push('湿度 ' + d.humidity + '%');
+    if (d.wind_direction) tip.push(d.wind_direction + (d.wind_power || ''));
+    if (d.report_time) tip.push('更新 ' + d.report_time);
+    wxBox.title = tip.filter(Boolean).join(' · ');
+  }
+
+  /* 主源：uapis.cn */
+  function fromUapi() {
+    if (location.protocol === 'file:') {
+      return Promise.reject(new Error('file:// 下接口无 CORS 头'));
+    }
+    var url = 'https://uapis.cn/api/v1/misc/weather'
+            + '?city=' + encodeURIComponent(WX_CITY)
+            + '&extended=true&_=' + Date.now();
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || typeof j.temperature !== 'number') {
+          throw new Error((j && j.message) || 'uapi 数据异常');
+        }
+        return j;
+      });
+  }
+
+  /* 备源：open-meteo（file:// 也能用） */
+  var WMO = {
+    0:'晴', 1:'晴间多云', 2:'多云', 3:'阴',
+    45:'雾', 48:'雾凇',
+    51:'小毛雨', 53:'毛毛雨', 55:'大毛雨', 56:'冻毛雨', 57:'冻毛雨',
+    61:'小雨', 63:'中雨', 65:'大雨', 66:'冻雨', 67:'冻雨',
+    71:'小雪', 73:'中雪', 75:'大雪', 77:'米雪',
+    80:'阵雨', 81:'强阵雨', 82:'暴雨',
+    85:'阵雪', 86:'强阵雪',
+    95:'雷阵雨', 96:'雷阵雨伴冰雹', 99:'强雷暴伴冰雹'
+  };
+  function fromMeteo() {
+    var url = 'https://api.open-meteo.com/v1/forecast'
+            + '?latitude=49.2122&longitude=119.7658'
+            + '&current=temperature_2m,apparent_temperature,weather_code'
+            + '&timezone=Asia%2FShanghai&_=' + Date.now();
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var c = j && j.current;
+        if (!c) throw new Error('meteo 数据异常');
+        return {
+          city: WX_CITY,
+          weather: WMO[c.weather_code] || '—',
+          temperature: c.temperature_2m,
+          feels_like: c.apparent_temperature
+        };
+      });
+  }
+
+  function fetchWeather(force) {
+    if (!force) {
+      try {
+        var c = JSON.parse(sessionStorage.getItem('wx') || 'null');
+        if (c && Date.now() - c.t < WX_TTL) { paintWeather(c.d); return; }
+      } catch (e) { /* 缓存不可用则忽略 */ }
+    }
+
+    wxDesc.textContent = '获取中…';
+    wxMeta.textContent = WX_CITY;
+
+    fromUapi()
+      .catch(function () { return fromMeteo(); })
+      .then(function (d) {
+        paintWeather(d);
+        try {
+          sessionStorage.setItem('wx', JSON.stringify({ t: Date.now(), d: d }));
+        } catch (e) { /* 存储不可用则忽略 */ }
+      })
+      .catch(function () {
+        wxTemp.textContent = '--°';
+        wxDesc.textContent = '离线';
+        wxMeta.textContent = WX_CITY + ' · 天气获取失败';
+        wxBox.title = '';
+      });
+  }
+  fetchWeather(false);
+
+  /* ---------- 文章 ---------- */
+  /* 在这里添加文章，格式：{ t:'标题', d:'2026-12-05', u:'https://...' } */
+  var ARTICLES = [];
+
+  function renderArticles() {
+    var list = document.getElementById('artList');
+    if (!ARTICLES.length) {
+      list.innerHTML = '<li class="art-empty">暂无文章 · '
+        + '<a href="https://space.bilibili.com/3546895980955727" '
+        + 'target="_blank" rel="noopener">去 B 站看看 →</a></li>';
+      return;
+    }
+    list.innerHTML = ARTICLES.map(function (a) {
+      return '<li><a href="' + a.u + '" target="_blank" rel="noopener">'
+        + a.t + '</a><time>' + a.d + '</time></li>';
+    }).join('');
+  }
+  renderArticles();
+
+  /* ============================================================
+     草原环境音：Web Audio 合成极轻风声（无外部音频文件）
+     浏览器不支持时退化为纯视觉氛围开关
+     ============================================================ */
+  var ambientBtn  = document.getElementById('ambient');
+  var ambientText = ambientBtn.querySelector('.ambient-text');
+  var audioCtx = null, windSrc = null, windLfo = null;
+  var windGain = null, windLfoGain = null, ambientOn = false;
+
+  function createWind() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      audioCtx = new AC();
+
+      // 3 秒粉噪循环，低通后像远处的风
+      var len = Math.floor(audioCtx.sampleRate * 3);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      var last = 0;
+      for (var i = 0; i < len; i++) {
+        var white = Math.random() * 2 - 1;
+        last = (last + 0.02 * white) / 1.02;
+        data[i] = last * 3.2;
+      }
+
+      windSrc = audioCtx.createBufferSource();
+      windSrc.buffer = buf;
+      windSrc.loop = true;
+
+      var lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 520;
+      lp.Q.value = .3;
+
+      windGain = audioCtx.createGain();
+      windGain.gain.value = 0;
+
+      windLfo = audioCtx.createOscillator();
+      windLfo.frequency.value = .08;        // 缓慢阵风
+      windLfoGain = audioCtx.createGain();
+      windLfoGain.gain.value = 0;
+      windLfo.connect(windLfoGain);
+      windLfoGain.connect(windGain.gain);
+
+      windSrc.connect(lp);
+      lp.connect(windGain);
+      windGain.connect(audioCtx.destination);
+      windSrc.start();
+      windLfo.start();
+      return true;
+    } catch (e) {
+      audioCtx = null;
+      return false;
+    }
+  }
+
+  ambientBtn.addEventListener('click', function () {
+    ambientOn = !ambientOn;
+    ambientBtn.classList.toggle('on', ambientOn);
+    ambientBtn.setAttribute('aria-pressed', String(ambientOn));
+    document.body.classList.toggle('ambient-on', ambientOn);
+    ambientText.textContent = ambientOn ? '草原环境音 · 已开启' : '开启草原环境音';
+
+    if (ambientOn && !audioCtx) createWind();
+    if (audioCtx && windGain) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      windGain.gain.setTargetAtTime(ambientOn ? .035 : 0, audioCtx.currentTime, .35);
+      windLfoGain.gain.setTargetAtTime(ambientOn ? .018 : 0, audioCtx.currentTime, .35);
+    }
+  });
+
+  /* ============================================================
+     一键强制刷新
+     GitHub Pages 是静态站，浏览器 / CDN 会缓存旧版本。
+     点击后：清掉天气缓存 → 注销可能存在的 Service Worker
+     → 带时间戳重新加载，强制向源站取最新页面。
+     ============================================================ */
+  var btn = document.getElementById('refresh');
+  btn.addEventListener('click', function () {
+    btn.classList.add('spin');
+    btn.disabled = true;
+    btn.title = '正在获取最新版本…';
+
+    try { sessionStorage.removeItem('wx'); } catch (e) { /* 忽略存储异常 */ }
+
+    var target = new URL(location.href);
+    target.searchParams.set('_', Date.now().toString());
+
+    function go() { location.replace(target.href); }
+
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (regs) {
+          return Promise.all(regs.map(function (r) { return r.unregister(); }));
+        })
+        .then(go, go);
+    } else {
+      go();
+    }
+  });
+})();
+</script>
+</body>
+</html>
