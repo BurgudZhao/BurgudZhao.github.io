@@ -458,6 +458,7 @@ body{
   margin:0 auto 16px;
   display:flex; align-items:center; justify-content:space-between;
   gap:16px;
+  position:relative;
 }
 .bento .brand{
   display:flex; align-items:center; gap:9px;
@@ -481,6 +482,10 @@ body{
   background:rgba(255,255,255,.065);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
+  /* 导航胶囊始终在顶栏正中 */
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
 }
 .bento .topnav a{
   padding:7px 16px; border-radius:999px;
@@ -718,7 +723,7 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   <nav class="topnav" aria-label="页面导航">
     <a href="index.html">首页</a>
     <a class="active" href="about.html">关于</a>
-    <a href="index.html#projects">项目</a>
+    <a href="projects.html">项目</a>
     <a href="index.html#links">链接</a>
   </nav>
   <div class="topright">

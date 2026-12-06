@@ -1073,6 +1073,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   align-items:center;
   justify-content:space-between;
   gap:16px;
+  position:relative;
 }
 .bento .brand{
   display:flex; align-items:center; gap:9px;
@@ -1100,6 +1101,10 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   background:rgba(255,255,255,.065);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
+  /* 不论左右内容多宽，导航胶囊始终在顶栏正中 */
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
 }
 .bento .topnav a{
   padding:7px 16px;
@@ -1526,7 +1531,7 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   <nav class="topnav" aria-label="页面导航">
     <a class="active" href="#profile">首页</a>
     <a href="about.html">关于</a>
-    <a href="#projects">项目</a>
+    <a href="projects.html">项目</a>
     <a href="#links">链接</a>
   </nav>
   <span class="topplace" id="topplace">呼伦贝尔 · 夜草原</span>
@@ -1714,7 +1719,7 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   <aside class="tech-card glass github-card" id="projects" aria-label="GitHub 项目与账号信息">
     <div class="gh-head">
       <span class="gh-title">GITHUB · 项目</span>
-      <a class="gh-profile-link" href="https://github.com/BurgudZhao" target="_blank" rel="noopener">我的主页 ↗</a>
+      <a class="gh-profile-link" href="projects.html">全部项目 ↗</a>
     </div>
     <div class="gh-user">
       <img class="gh-avatar" src="https://avatars.githubusercontent.com/u/240466632?v=4" alt="BurgudZhao 的 GitHub 头像" referrerpolicy="no-referrer">
