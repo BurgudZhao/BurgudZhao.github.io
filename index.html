@@ -1049,6 +1049,335 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   .mongol-deco{ font-size:52px; right:4px; letter-spacing:8px; opacity:.035; }
 }
 
+/* ============================================================
+   7. Bento 风格覆盖：一屏全览，不向下滚动
+   参考 Odin Bifrost 的胶囊导航 / 错落磁贴 / 光随鼠标
+   ============================================================ */
+.bento{ padding-top:26px; }
+
+/* 顶栏 */
+.bento .topbar{
+  width:min(1520px, 100%);
+  margin:0 auto 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.bento .brand{
+  display:flex; align-items:center; gap:9px;
+  text-decoration:none;
+  font-size:13.5px; font-weight:700;
+  letter-spacing:.6px;
+  color:#e9f4ec;
+  white-space:nowrap;
+}
+.bento .brand em{ font-style:normal; color:var(--a1); }
+.bento .brand-mark{
+  width:29px; height:29px;
+  display:grid; place-items:center;
+  border-radius:9px;
+  font-size:13px; font-weight:800;
+  color:#07130c;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 8px 20px -8px rgba(78,201,138,.85);
+}
+.bento .topnav{
+  display:flex; align-items:center; gap:3px;
+  padding:5px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.065);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.bento .topnav a{
+  padding:7px 16px;
+  border-radius:999px;
+  text-decoration:none;
+  font-size:11.5px;
+  letter-spacing:.6px;
+  color:#bed3c5;
+  white-space:nowrap;
+  transition:color .25s, background .25s, box-shadow .25s;
+}
+.bento .topnav a:hover,
+.bento .topnav a.active{
+  color:#07130c;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 6px 16px -8px rgba(78,201,138,.95);
+}
+.bento .topplace{
+  padding:7px 13px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.055);
+  font-size:11px;
+  letter-spacing:.6px;
+  color:#cfe3d5;
+  white-space:nowrap;
+}
+
+/* 一屏 Bento 网格 */
+.bento .app{
+  width:min(1520px, 100%);
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  grid-template-rows:232px 232px 190px;
+  grid-template-areas:
+    "profile profile profile profile daily  daily  daily  daily  feat1 feat1 feat1 feat1"
+    "profile profile profile profile daily  daily  daily  daily  feat2 feat2 feat2 feat2"
+    "now     now     now     links  links  links  links  links  tech  tech  tech  tech";
+  gap:16px;
+  align-items:stretch;
+}
+.bento .content,
+.bento .features{ display:contents; }
+.bento .sec{ display:none; }
+.bento .profile{ grid-area:profile; }
+.bento .daily{ grid-area:daily; }
+.bento .now{ grid-area:now; }
+.bento .links{ grid-area:links; }
+.bento .features .feature:nth-child(1){ grid-area:feat1; }
+.bento .features .feature:nth-child(2){ grid-area:feat2; }
+.bento .tech-card{ grid-area:tech; }
+
+/* 磁贴基底 + 光随鼠标 */
+.bento .profile,
+.bento .daily,
+.bento .links,
+.bento .now,
+.bento .feature,
+.bento .tech-card{
+  position:relative;
+  top:auto;
+  min-width:0;
+  min-height:0;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(12, 22, 16, .66);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.95),
+             inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(20px) saturate(1.25);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  overflow:hidden;
+}
+.bento .profile::before,
+.bento .daily::before,
+.bento .links::before,
+.bento .now::before,
+.bento .feature::before,
+.bento .tech-card::before{
+  content:"";
+  position:absolute; inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%),
+              rgba(78,201,138,.18), transparent 64%);
+  opacity:0;
+  transition:opacity .35s;
+}
+.bento .profile:hover::before,
+.bento .daily:hover::before,
+.bento .links:hover::before,
+.bento .now:hover::before,
+.bento .feature:hover::before,
+.bento .tech-card:hover::before{ opacity:1; }
+.bento .profile > *,
+.bento .daily > *,
+.bento .links > *,
+.bento .now > *,
+.bento .feature > *,
+.bento .tech-card > *{ position:relative; z-index:1; }
+
+/* 个人信息磁贴 */
+.bento .profile{
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:20px 22px;
+}
+.bento .profile .avatar{
+  width:64px; height:64px; margin-bottom:10px; font-size:26px;
+}
+.bento .profile h1{ font-size:22px; }
+.bento .profile .role{ margin-top:6px; font-size:12px; }
+.bento .profile .hint{ margin-top:4px; font-size:10px; }
+.bento .profile .divider{ margin:13px 0 11px; }
+.bento .profile .motto{ font-size:12.5px; line-height:1.7; }
+.bento .profile .motto small{ margin-top:6px; font-size:10px; }
+.bento .profile .stats{ margin-top:14px; width:100%; }
+.bento .profile .stat b{ height:24px; line-height:24px; font-size:18px; }
+.bento .profile .stat b.long{ font-size:14px; }
+.bento .profile .stat span{ height:14px; line-height:14px; font-size:10px; }
+.bento .profile .social{ margin-top:14px; width:100%; gap:6px; }
+.bento .profile .social a{ padding:8px 6px; font-size:11.5px; }
+.bento .profile .about-link{ margin-top:7px; font-size:10.5px; }
+
+/* 日常磁贴 */
+.bento .daily{ padding:17px 18px; display:flex; flex-direction:column; }
+.bento .daily-head{ margin-bottom:10px; }
+.bento .daily-title{ font-size:10.5px; letter-spacing:3px; }
+.bento .daily-body{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 16px;
+  flex:1;
+  align-items:start;
+}
+.bento .daily-col > * + *{ margin-top:10px; padding-top:10px; }
+.bento .clock-time{ font-size:28px; }
+.bento .clock-date{ margin-top:5px; font-size:10px; }
+.bento .weather{ padding:9px 10px; gap:10px; border-radius:11px; }
+.bento .wx-temp{ font-size:21px; }
+.bento .wx-desc{ font-size:11px; }
+.bento .wx-meta{ font-size:9.5px; }
+.bento .ambient{ padding:8px 10px; font-size:10.5px; }
+.bento .cal-title{ font-size:11px; }
+.bento .cal-grid .d{ font-size:10.5px; padding:4px 0; }
+.bento .cal-grid .wd{ font-size:9px; padding-bottom:3px; }
+.bento .moment-tags{ gap:5px; }
+.bento .moment{ font-size:9.5px; padding:4px 8px; }
+.bento .art-head{ font-size:10px; margin-bottom:6px; }
+.bento .art-list li{ font-size:10.5px; padding:4px 0; }
+
+/* 功能磁贴：横排封面 + 光晕按钮 */
+.bento .feature,
+.bento .feature:nth-child(1),
+.bento .feature:nth-child(2){
+  transform:none;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  background:rgba(12, 22, 16, .66);
+}
+.bento .feature:hover{ transform:translateY(-2px); }
+.bento .feature-cover{
+  width:84px; height:84px;
+  aspect-ratio:auto;
+  flex:0 0 84px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:none;
+}
+.bento .feature-body{ padding:0; flex:1 1 auto; min-width:0; }
+.bento .feature-body h3{ font-size:14px; letter-spacing:.6px; margin-bottom:6px; }
+.bento .feature-body p{
+  font-size:10.5px; line-height:1.6; margin-bottom:8px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.bento .tag{ font-size:9px; padding:2px 7px; }
+.bento .feature-go{
+  position:absolute; left:14px; bottom:12px;
+  margin:0; padding:7px 12px;
+  font-size:10px; letter-spacing:.4px;
+}
+.bento .features{ padding:0; }
+
+/* 最近在做磁贴 */
+.bento .now{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:11px;
+  margin:0;
+  padding:18px;
+}
+.bento .now-label{ font-size:10px; letter-spacing:2px; }
+.bento .now-list{ gap:7px; }
+.bento .now-item{ padding:6px 10px; font-size:10.5px; }
+
+/* 链接磁贴 */
+.bento .links{ padding:18px 20px; display:flex; flex-direction:column; }
+.bento .links-title{ font-size:11px; letter-spacing:1.4px; }
+.bento .links-sub{ margin-top:5px; font-size:9.5px; }
+.bento .links-list{
+  display:flex; flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+  align-content:flex-start;
+}
+.bento .link-item{ padding:7px 10px; font-size:10.5px; gap:6px; }
+.bento .link-item .num{ font-size:9px; }
+.bento .links-foot{ display:none; }
+
+/* 技术星图磁贴：等高线 + 漂浮符号 */
+.bento .tech-card{
+  padding:18px 20px;
+  display:flex; flex-direction:column;
+  background:
+    repeating-radial-gradient(ellipse at 28% 46%,
+      transparent 0 13px, rgba(255,255,255,.055) 14px 15px,
+      transparent 16px 27px),
+    linear-gradient(135deg, rgba(78,201,138,.16), rgba(233,180,76,.08)),
+    rgba(12, 22, 16, .66);
+}
+.bento .tech-title{ font-size:11px; letter-spacing:1.6px; color:#dff0e5; }
+.bento .tech-sub{ margin-top:5px; font-size:9.5px; color:var(--sub); }
+.bento .tech-orbit{ position:relative; flex:1; min-height:70px; }
+.bento .orbit{
+  position:absolute;
+  display:grid; place-items:center;
+  width:34px; height:34px;
+  border-radius:50%;
+  font-size:12px; font-weight:700;
+  color:#d9f0e2;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.09);
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.9);
+  animation:orbitFloat 5s ease-in-out infinite alternate;
+}
+.bento .orbit.o1{ left:6%;  top:8%;  color:var(--a2); }
+.bento .orbit.o2{ left:31%; top:46%; animation-delay:-1.2s; }
+.bento .orbit.o3{ left:57%; top:4%;  animation-delay:-2.1s; color:var(--a1); }
+.bento .orbit.o4{ right:7%; top:38%; animation-delay:-.7s; }
+.bento .orbit.o5{ left:18%; bottom:4%; animation-delay:-3.2s; }
+.bento .orbit.o6{ right:14%; bottom:2%; animation-delay:-1.8s; color:var(--a2); }
+@keyframes orbitFloat{
+  from{ transform:translateY(0); }
+  to{ transform:translateY(-7px); }
+}
+.bento .tech-foot{ font-size:9.5px; color:var(--sub); letter-spacing:.4px; }
+
+/* 底部氛围层不参与一屏布局 */
+.bento .focus,
+.bento .signature{ display:none; }
+
+/* 中屏：两行磁贴 */
+@media (max-width:1180px){
+  .bento .app{
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    grid-template-rows:auto;
+    grid-template-areas:
+      "profile profile profile daily daily daily"
+      "feat1 feat1 feat1 feat2 feat2 feat2"
+      "now now now links links links"
+      "tech tech tech tech tech tech";
+  }
+  .bento .profile,
+  .bento .daily,
+  .bento .feature,
+  .bento .now,
+  .bento .links,
+  .bento .tech-card{ min-height:260px; }
+  .bento .topplace{ display:none; }
+}
+@media (max-width:900px){
+  .bento .app{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+    grid-template-areas:"profile" "daily" "feat1" "feat2" "now" "links" "tech";
+  }
+  .bento .topnav{ display:none; }
+  .bento .profile,
+  .bento .daily,
+  .bento .feature,
+  .bento .now,
+  .bento .links,
+  .bento .tech-card{ min-height:0; }
+  .bento .feature-cover{ width:84px; height:84px; }
+}
+
 @media (prefers-reduced-motion:reduce){
   .bg, .stars, .mist{ transition:none; transform:none; }
   .stars i, .mist-inner{ animation:none; }
@@ -1065,7 +1394,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 }
 </style>
 </head>
-<body>
+<body class="bento">
 <div class="bg" id="bg"></div>
 <div class="scrim"></div>
 <div class="dawn"></div>
@@ -1073,10 +1402,26 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 <div class="mist" id="mist" aria-hidden="true"><div class="mist-inner"></div></div>
 <div class="mongol-deco" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</div>
 
+<!-- ==================== 顶栏：Bento 风格胶囊导航 ==================== -->
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="返回首页">
+    <span class="brand-mark">布</span>
+    <span>布日古德 <em>·</em> Bento</span>
+  </a>
+  <nav class="topnav" aria-label="页面导航">
+    <a class="active" href="#profile">首页</a>
+    <a href="about.html">关于</a>
+    <a href="#features">工具</a>
+    <a href="#features">项目</a>
+    <a href="#links">链接</a>
+  </nav>
+  <span class="topplace">呼伦贝尔 · 夜草原</span>
+</header>
+
 <div class="app">
 
   <!-- ==================== 左：个人信息 ==================== -->
-  <aside class="profile glass">
+  <aside class="profile glass" id="profile">
     <div class="avatar">布</div>
     <h1>布日古德</h1>
     <p class="role">草原儿女</p>
@@ -1110,7 +1455,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   </aside>
 
   <!-- ==================== 中：日常区 ==================== -->
-  <aside class="daily glass">
+  <aside class="daily glass" id="daily">
     <div class="daily-head">
       <span class="daily-title">DAILY · 日常</span>
       <button class="refresh" id="refresh" type="button" title="强制刷新" aria-label="强制刷新">
@@ -1175,7 +1520,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   </aside>
 
   <!-- ==================== 右：功能 ==================== -->
-  <main class="content">
+  <main class="content" id="features">
     <div class="now">
       <span class="now-label">NOW · 最近在做</span>
       <ul class="now-list">
@@ -1224,7 +1569,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   </main>
 
   <!-- ==================== 第四栏：常用链接导航 ==================== -->
-  <aside class="links glass" aria-label="常用链接导航">
+  <aside class="links glass" id="links" aria-label="常用链接导航">
     <div class="links-head"><span class="links-title">LINKS · 常用链接</span></div>
     <div class="links-sub">常用入口 · 一键直达</div>
 
@@ -1240,6 +1585,21 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
     </nav>
 
     <div class="links-foot">草原很大，路都在脚下。<br>常用入口都在这里。</div>
+  </aside>
+
+  <!-- ==================== Bento 装饰卡：技术星图 ==================== -->
+  <aside class="tech-card glass" aria-label="技术星图">
+    <div class="tech-title">SIGNALS · 草原信号</div>
+    <div class="tech-sub">代码、语言与旷野</div>
+    <div class="tech-orbit" aria-hidden="true">
+      <span class="orbit o1">ᠮ</span>
+      <span class="orbit o2">&lt;/&gt;</span>
+      <span class="orbit o3">AI</span>
+      <span class="orbit o4">语</span>
+      <span class="orbit o5">π</span>
+      <span class="orbit o6">◎</span>
+    </div>
+    <div class="tech-foot">把复杂留给代码，把旷野留给人心</div>
   </aside>
 
 </div>
@@ -1597,6 +1957,38 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
     } else {
       go();
     }
+  });
+})();
+</script>
+
+<script>
+/* Bento 磁贴：光随鼠标（只在支持 hover 且未开启减少动态时启用） */
+(function () {
+  'use strict';
+  if (window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var cards = document.querySelectorAll(
+    '.bento .profile, .bento .daily, .bento .links, .bento .now, ' +
+    '.bento .feature, .bento .tech-card'
+  );
+  var frame = null;
+
+  cards.forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var x = ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%';
+      var y = ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%';
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        card.style.setProperty('--mx', x);
+        card.style.setProperty('--my', y);
+      });
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.removeProperty('--mx');
+      card.style.removeProperty('--my');
+    });
   });
 })();
 </script>
