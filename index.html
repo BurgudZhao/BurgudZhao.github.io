@@ -1512,6 +1512,221 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   body.ambient-on .dawn,
   .ambient.on .eq i{ animation:none; }
 }
+
+/* ============================================================
+   单页多视图：首页 / 关于 / 项目 / 链接（顶栏切换，不跳页）
+   ============================================================ */
+.view{ display:none; }
+.view.is-active{ display:block; }
+
+.sp-grid{
+  width:min(1520px, 100%);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  gap:16px;
+  align-items:stretch;
+}
+.sp-card{
+  position:relative;
+  min-width:0; min-height:0;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(12, 22, 16, .66);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.95),
+             inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(20px) saturate(1.25);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  overflow:hidden;
+}
+.sp-card::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),
+              rgba(78,201,138,.18), transparent 64%);
+  opacity:0; transition:opacity .35s;
+}
+.sp-card:hover::before{ opacity:1; }
+.sp-card > *{ position:relative; z-index:1; }
+.sp-kicker{ font-size:10px; letter-spacing:2.4px; color:var(--a1); }
+.sp-p{ font-size:10.5px; line-height:1.85; color:var(--sub); }
+.sp-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:auto; align-self:flex-start;
+  padding:7px 14px; border-radius:999px;
+  font-size:10px; letter-spacing:.5px; text-decoration:none;
+  color:#07130c;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 8px 20px -10px rgba(78,201,138,.95);
+  transition:filter .2s, transform .2s;
+}
+.sp-btn:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+.sp-foot .sp-btn{ margin-top:0; }
+.sp-note .sp-btn{ margin-top:4px; align-self:center; }
+
+/* 关于视图 */
+#view-about .sp-grid{
+  grid-template-rows:232px 232px 190px;
+  grid-template-areas:
+    "photo photo photo photo hero  hero  hero  hero  quote quote quote quote"
+    "photo photo photo photo about about about about quote quote quote quote"
+    "works works works works tags  tags  tags  tags  foot  foot  foot  foot";
+}
+.sp-photo{ grid-area:photo; padding:11px; display:flex; align-items:center; justify-content:center; }
+.sp-photo img{
+  max-height:100%; max-width:100%; width:auto; height:auto;
+  object-fit:contain; border-radius:18px;
+  pointer-events:none; -webkit-user-drag:none; user-drag:none;
+}
+.sp-hero{ grid-area:hero; padding:22px 24px; display:flex; flex-direction:column; justify-content:center; }
+.sp-hero h2{ font-size:24px; letter-spacing:3px; color:#eaf6ee; }
+.sp-hero .role{ margin-top:9px; font-size:11px; letter-spacing:2px; color:var(--a1); }
+.sp-hero .meta{ margin-top:6px; font-size:10px; color:var(--sub); }
+.sp-hero .motto{ margin-top:14px; font-size:12px; line-height:1.8; color:#cfe3d5; }
+.sp-about{ grid-area:about; padding:17px 22px; }
+.sp-about .sp-p + .sp-p{ margin-top:7px; }
+.sp-quote{ grid-area:quote; padding:20px 24px; display:flex; flex-direction:column; }
+.sp-quote .src{ margin-top:5px; font-size:10px; color:var(--a2); }
+.sp-quote blockquote{ margin-top:12px; padding-left:14px; border-left:2px solid rgba(78,201,138,.45); }
+.sp-quote blockquote p{ font-size:11px; line-height:1.85; color:#cbdccf; }
+.sp-quote blockquote p + p{ margin-top:8px; }
+.sp-works{ grid-area:works; padding:17px 22px; }
+.sp-works .list{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.sp-work{
+  padding:9px 11px; border-radius:12px; text-decoration:none;
+  background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08);
+}
+.sp-work b{ display:block; font-size:10.5px; color:#dff0e5; }
+.sp-work span{ display:block; margin-top:4px; font-size:9px; line-height:1.5; color:var(--sub); }
+.sp-tags{ grid-area:tags; padding:17px 22px; }
+.sp-taglist{ display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.sp-tag{
+  padding:6px 12px; border-radius:999px; font-size:10px;
+  color:#dff0e5; background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);
+}
+.sp-foot{ grid-area:foot; padding:18px 20px; display:flex; flex-direction:column; justify-content:center; gap:9px; }
+
+/* 项目视图 */
+#view-projects .sp-grid{
+  grid-template-rows:250px 250px;
+  grid-template-areas:
+    "account account account account repo1 repo1 repo1 repo1 repo2 repo2 repo2 repo2"
+    "account account account account repo3 repo3 repo3 repo3 repo3 repo3 repo3 repo3";
+}
+.sp-account{
+  grid-area:account; padding:24px;
+  display:flex; flex-direction:column;
+  background:
+    repeating-radial-gradient(ellipse at 20% 40%,
+      transparent 0 14px, rgba(255,255,255,.05) 15px 16px, transparent 17px 28px),
+    linear-gradient(135deg, rgba(78,201,138,.16), rgba(233,180,76,.08)),
+    rgba(12,22,16,.66);
+}
+.sp-account-user{ display:flex; align-items:center; gap:13px; margin-top:22px; }
+.sp-account-avatar{
+  width:58px; height:58px; flex:0 0 58px; border-radius:50%; object-fit:cover;
+  border:2px solid rgba(78,201,138,.6); background:rgba(255,255,255,.06);
+}
+.sp-account-name b{ display:block; font-size:19px; color:#f0f8f2; }
+.sp-account-name span{ font-size:10.5px; color:var(--sub); }
+.sp-account-bio{ margin-top:20px; font-size:11.5px; line-height:1.85; color:#cbdccf; }
+.sp-account-stats{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  margin-top:auto; padding-top:18px; border-top:1px solid rgba(255,255,255,.12);
+  text-align:center;
+}
+.sp-account-stats b{ display:block; font-size:21px; line-height:1.2; color:var(--a1); }
+.sp-account-stats span{ font-size:9.5px; color:var(--sub); }
+.sp-account-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; font-size:9.5px; color:var(--sub); }
+.sp-account-foot a{
+  color:var(--a1); text-decoration:none; padding:4px 10px; border-radius:999px;
+  border:1px solid rgba(78,201,138,.32); background:rgba(78,201,138,.09); white-space:nowrap;
+}
+.sp-repo{ padding:22px 22px 20px; display:flex; flex-direction:column; }
+.sp-repo-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sp-repo-num{ font-size:10px; letter-spacing:1.4px; color:var(--a2); }
+.sp-repo-stars{
+  font-size:10.5px; color:var(--a2); padding:3px 9px; border-radius:999px;
+  background:rgba(233,180,76,.1); border:1px solid rgba(233,180,76,.26);
+}
+.sp-repo h3{ margin-top:13px; font-size:16px; color:#eaf6ee; word-break:break-word; }
+.sp-repo p{ margin-top:9px; font-size:11px; line-height:1.8; color:var(--sub); }
+.sp-repo-meta{
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+  margin-top:auto; padding-top:14px; font-size:9.5px; color:var(--sub);
+}
+.sp-repo-meta i{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+.sp-repo-meta em{ font-style:normal; opacity:.55; }
+#view-projects .sp-repo:nth-of-type(1){ grid-area:repo1; }
+#view-projects .sp-repo:nth-of-type(2){ grid-area:repo2; }
+#view-projects .sp-repo:nth-of-type(3){ grid-area:repo3; }
+
+/* 链接视图 */
+#view-links .sp-grid{
+  grid-template-rows:232px 232px 190px;
+  grid-template-areas:
+    "l1 l1 l1 l2 l2 l2 l3 l3 l3 l4 l4 l4"
+    "l5 l5 l5 l6 l6 l6 l7 l7 l7 l8 l8 l8"
+    "note note note note note note note note note note note note";
+}
+.sp-link{ padding:22px 24px; display:flex; flex-direction:column; text-decoration:none; }
+.sp-link .num{ font-size:10px; letter-spacing:2px; color:var(--a2); }
+.sp-link .name{ margin-top:16px; font-size:19px; font-weight:700; color:#eaf6ee; }
+.sp-link .desc{ margin-top:10px; font-size:10.5px; line-height:1.8; color:var(--sub); }
+.sp-link .arrow{ margin-top:auto; align-self:flex-start; font-size:13px; color:var(--a1); }
+#view-links .sp-link:nth-of-type(1){ grid-area:l1; }
+#view-links .sp-link:nth-of-type(2){ grid-area:l2; }
+#view-links .sp-link:nth-of-type(3){ grid-area:l3; }
+#view-links .sp-link:nth-of-type(4){ grid-area:l4; }
+#view-links .sp-link:nth-of-type(5){ grid-area:l5; }
+#view-links .sp-link:nth-of-type(6){ grid-area:l6; }
+#view-links .sp-link:nth-of-type(7){ grid-area:l7; }
+#view-links .sp-link:nth-of-type(8){ grid-area:l8; }
+.sp-note{
+  grid-area:note; padding:24px 28px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:12px;
+  background:
+    repeating-radial-gradient(ellipse at 50% 50%,
+      transparent 0 16px, rgba(255,255,255,.045) 17px 18px, transparent 19px 32px),
+    linear-gradient(135deg, rgba(78,201,138,.14), rgba(233,180,76,.07)),
+    rgba(12,22,16,.66);
+}
+.sp-note p{ font-size:13px; line-height:1.9; color:#dff0e5; letter-spacing:.6px; }
+.sp-note small{ font-size:10px; color:var(--sub); }
+
+@media (max-width:1180px){
+  #view-about .sp-grid{
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    grid-template-rows:auto;
+    grid-template-areas:
+      "photo photo photo hero  hero  hero"
+      "photo photo photo about about about"
+      "quote quote quote quote quote quote"
+      "works works works tags  tags  tags"
+      "foot  foot  foot  foot  foot  foot";
+  }
+  #view-projects .sp-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    grid-template-rows:auto;
+    grid-template-areas:"account account" "repo1 repo2" "repo3 repo3";
+  }
+  #view-links .sp-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    grid-template-rows:auto;
+    grid-template-areas:"l1 l2" "l3 l4" "l5 l6" "l7 l8" "note note";
+  }
+  .sp-card{ min-height:180px; }
+  .sp-photo img{ max-height:420px; }
+}
+@media (max-width:900px){
+  #view-about .sp-grid,
+  #view-projects .sp-grid,
+  #view-links .sp-grid{ grid-template-columns:1fr; grid-template-areas:none; }
+  .sp-photo, .sp-hero, .sp-about, .sp-quote, .sp-works, .sp-tags, .sp-foot,
+  .sp-account, .sp-repo, .sp-link, .sp-note{ grid-area:auto !important; }
+  .sp-card{ min-height:0; }
+}
 </style>
 </head>
 <body class="bento">
@@ -1524,28 +1739,32 @@ html.day .mist, html.day .mongol-deco{ display:none; }
 
 <!-- ==================== 顶栏：Bento 风格胶囊导航 ==================== -->
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="返回首页">
+  <a class="brand" href="#home" data-go="home" aria-label="返回首页">
     <span class="brand-mark">布</span>
-    <span>布日古德 <em>·</em> Bento</span>
+    <span>布日古德 <em>·</em> 一页</span>
   </a>
   <nav class="topnav" aria-label="页面导航">
-    <a class="active" href="#profile">首页</a>
-    <a href="about.html">关于</a>
-    <a href="projects.html">项目</a>
-    <a href="#links">链接</a>
+    <a class="active" href="#home" data-view="home">首页</a>
+    <a href="#about" data-view="about">关于</a>
+    <a href="#projects" data-view="projects">项目</a>
+    <a href="#links" data-view="links">链接</a>
   </nav>
-  <span class="topplace" id="topplace">呼伦贝尔 · 夜草原</span>
-  <button class="theme-toggle" id="themeToggle" type="button" title="切换到白天" aria-label="切换到白天" aria-pressed="false">
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2"/>
-      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/>
-    </svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/>
-    </svg>
-  </button>
+  <div class="topright">
+    <span class="topplace" id="topplace">呼伦贝尔 · 夜草原</span>
+    <button class="theme-toggle" id="themeToggle" type="button" title="切换到白天" aria-label="切换到白天" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/>
+      </svg>
+    </button>
+  </div>
 </header>
 
+<!-- ==================== 视图 1：首页 ==================== -->
+<section class="view is-active" id="view-home" data-view-panel="home">
 <div class="app">
 
   <!-- ==================== 左：个人信息 ==================== -->
@@ -1578,7 +1797,7 @@ html.day .mist, html.day .mongol-deco{ display:none; }
       </a>
     </nav>
 
-    <a class="about-link" href="about.html">个人简介 →</a>
+    <a class="about-link" href="#about" data-go="about">个人简介 →</a>
     <a class="about-link" href="license.html">MIT 协议 →</a>
   </aside>
 
@@ -1697,13 +1916,13 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   </main>
 
   <!-- ==================== 第四栏：常用链接导航 ==================== -->
-  <aside class="links glass" id="links" aria-label="常用链接导航">
+  <aside class="links glass" id="quick-links" aria-label="常用链接导航">
     <div class="links-head"><span class="links-title">LINKS · 常用链接</span></div>
     <div class="links-sub">常用入口 · 一键直达</div>
 
     <nav class="links-list">
       <a class="link-item" href="index.html"><span class="num">01</span><span class="txt">首页</span><span class="arrow">→</span></a>
-      <a class="link-item" href="about.html"><span class="num">02</span><span class="txt">个人简介</span><span class="arrow">→</span></a>
+      <a class="link-item" href="#about" data-go="about"><span class="num">02</span><span class="txt">个人简介</span><span class="arrow">→</span></a>
       <a class="link-item" href="蒙古语语音教程/学习页面.html"><span class="num">03</span><span class="txt">语音教程</span><span class="arrow">→</span></a>
       <a class="link-item" href="form_decoder_v3p/index.html"><span class="num">04</span><span class="txt">形态解码</span><span class="arrow">→</span></a>
       <a class="link-item" href="form_decoder_v3p/form_decoder_v3p.zip"><span class="num">05</span><span class="txt">模型下载</span><span class="arrow">↓</span></a>
@@ -1716,10 +1935,10 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   </aside>
 
   <!-- ==================== Bento 磁贴：GitHub 项目 ==================== -->
-  <aside class="tech-card glass github-card" id="projects" aria-label="GitHub 项目与账号信息">
+  <aside class="tech-card glass github-card" id="github-snippet" aria-label="GitHub 项目与账号信息">
     <div class="gh-head">
       <span class="gh-title">GITHUB · 项目</span>
-      <a class="gh-profile-link" href="projects.html">全部项目 ↗</a>
+      <a class="gh-profile-link" href="#projects" data-go="projects">全部项目 ↗</a>
     </div>
     <div class="gh-user">
       <img class="gh-avatar" src="https://avatars.githubusercontent.com/u/240466632?v=4" alt="BurgudZhao 的 GitHub 头像" referrerpolicy="no-referrer">
@@ -1753,6 +1972,140 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   </aside>
 
 </div>
+</section>
+
+<!-- ==================== 视图 2：关于 ==================== -->
+<section class="view" id="view-about" data-view-panel="about">
+  <div class="sp-grid">
+
+    <div class="sp-card sp-photo">
+      <img src="assets/me.jpg" alt="布日古德的全身照" draggable="false">
+    </div>
+
+    <div class="sp-card sp-hero">
+      <span class="sp-kicker">ABOUT · 关于我</span>
+      <h2>布日古德</h2>
+      <p class="role">草原儿女 · 赤诚之心</p>
+      <p class="meta">21 岁 · 内蒙古 呼伦贝尔</p>
+      <p class="motto">“把复杂留给代码，<br>把旷野留给人心。”</p>
+    </div>
+
+    <div class="sp-card sp-about">
+      <span class="sp-kicker">STORY · 我的故事</span>
+      <p class="sp-p">在呼伦贝尔长大。这里的冬天能把人脸刮疼，夏天的草能长到没过膝盖。草原上的时间不按小时算，按太阳、按羊群、按风来的方向算。</p>
+      <p class="sp-p">学蒙古语是从字母开始的。那些竖着写的笔画，一笔一笔抄在本子上，抄到手指发酸。后来才明白，语言不是背下来的，是听出来的——所以把老师的声音留了下来，做成了那套语音教程。</p>
+      <p class="sp-p">白天写代码，晚上看星星。相信复杂应该留给机器，简单应该留给人；也相信在城市里待久了，人总得回到一片旷野里去。</p>
+    </div>
+
+    <div class="sp-card sp-quote">
+      <span class="sp-kicker">WORDS · 最喜欢的句子</span>
+      <p class="src">艾平 · 鲁迅文学奖之夜 获奖感言</p>
+      <blockquote>
+        <p>我想让更多的人了解我们的草原，不仅了解呼伦贝尔的美，还要了解呼伦贝尔的博大、丰厚、深邃。</p>
+        <p>这片土地不仅养育了我的生命，还养育了我的精神。我和她紧紧相依，她是我的襁褓，是我的母体。</p>
+        <p>我对她的热爱，是本能，也是理智；是现在，是过去，也是未来。</p>
+        <p>我热爱呼伦贝尔大地，家乡的父老乡亲，我爱你们，谢谢你们。</p>
+      </blockquote>
+    </div>
+
+    <div class="sp-card sp-works">
+      <span class="sp-kicker">NOW · 在做的事</span>
+      <div class="list">
+        <a class="sp-work" href="蒙古语语音教程/学习页面.html" target="_blank" rel="noopener"><b>蒙古语语音教程</b><span>29 课 · 383 段语音与书写视频</span></a>
+        <a class="sp-work" href="form_decoder_v3p/index.html" target="_blank" rel="noopener"><b>form_decoder_v3p</b><span>蒙古文形态解码 · 图像还原文字</span></a>
+        <a class="sp-work" href="index.html" data-go="projects"><b>个人主页改造</b><span>夜景草原 · 一屏 Bento 布局</span></a>
+      </div>
+    </div>
+
+    <div class="sp-card sp-tags">
+      <span class="sp-kicker">FOCUS · 关注</span>
+      <div class="sp-taglist">
+        <span class="sp-tag">蒙古语</span><span class="sp-tag">语音教学</span>
+        <span class="sp-tag">草原文化</span><span class="sp-tag">前端开发</span>
+        <span class="sp-tag">星空摄影</span><span class="sp-tag">长调</span>
+      </div>
+    </div>
+
+    <div class="sp-card sp-foot">
+      <span class="sp-kicker">CONTACT · 联系</span>
+      <p class="sp-p">© 2026 布日古德 · <a href="license.html" style="color:var(--a1);text-decoration:none">MIT License</a></p>
+      <a class="sp-btn" href="https://space.bilibili.com/3546895980955727" target="_blank" rel="noopener">哔哩哔哩 ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== 视图 3：项目 ==================== -->
+<section class="view" id="view-projects" data-view-panel="projects">
+  <div class="sp-grid">
+
+    <div class="sp-card sp-account">
+      <span class="sp-kicker">GITHUB · 账号信息</span>
+      <div class="sp-account-user">
+        <img class="sp-account-avatar" id="spGhAvatar" src="https://avatars.githubusercontent.com/u/240466632?v=4" alt="BurgudZhao 的 GitHub 头像" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/avatar.jpg'">
+        <div class="sp-account-name"><b>BurgudZhao</b><span>Burgud · 2025 年加入 GitHub</span></div>
+      </div>
+      <p class="sp-account-bio">把复杂留给代码，把旷野留给人心。<br>这里收录我的公开仓库：个人主页、蒙古文学习平台与竖排阅读扩展。</p>
+      <div class="sp-account-stats">
+        <div><b id="spGhRepos">3</b><span>公开项目</span></div>
+        <div><b id="spGhFollowers">0</b><span>关注者</span></div>
+        <div><b id="spGhFollowing">0</b><span>正在关注</span></div>
+      </div>
+      <div class="sp-account-foot">
+        <span id="spGhSync">公开数据 · 加载时尝试实时更新</span>
+        <a href="https://github.com/BurgudZhao" target="_blank" rel="noopener">访问主页 ↗</a>
+      </div>
+    </div>
+
+    <article class="sp-card sp-repo">
+      <div class="sp-repo-top"><span class="sp-repo-num">01 / REPOSITORY</span><span class="sp-repo-stars">★ 1</span></div>
+      <h3>BurgudZhao.github.io</h3>
+      <p>A website for mongolian lover or learner. 布日古德的个人主页：夜草原主题、一屏 Bento 布局、日常区与蒙古文工具入口。</p>
+      <div class="sp-repo-meta"><span><i style="background:#e34c26"></i>HTML</span><em>·</em><span>MIT License</span><em>·</em><span>更新于 2026-12-05</span></div>
+      <a class="sp-btn" href="https://github.com/BurgudZhao/BurgudZhao.github.io" target="_blank" rel="noopener">查看仓库 →</a>
+    </article>
+
+    <article class="sp-card sp-repo">
+      <div class="sp-repo-top"><span class="sp-repo-num">02 / REPOSITORY</span><span class="sp-repo-stars">★ 1</span></div>
+      <h3>mongolian-learning</h3>
+      <p>传统蒙古文在线学习平台：词典、间隔重复背单词、语法库、加密笔记本、竖排排版引擎。Vue 3 + Node 原生 HTTP + SQLite。</p>
+      <div class="sp-repo-meta"><span><i style="background:#41b883"></i>Vue</span><em>·</em><span>MIT License</span><em>·</em><span>更新于 2026-11-29</span></div>
+      <a class="sp-btn" href="https://github.com/BurgudZhao/mongolian-learning" target="_blank" rel="noopener">查看仓库 →</a>
+    </article>
+
+    <article class="sp-card sp-repo">
+      <div class="sp-repo-top"><span class="sp-repo-num">03 / REPOSITORY</span><span class="sp-repo-stars">★ 0</span></div>
+      <h3>mongolian-vertical-reader</h3>
+      <p>Chrome / Edge extension: vertical web text and traditional Mongolian rendering. 让网页文本竖排，并正确渲染传统蒙古文。</p>
+      <div class="sp-repo-meta"><span><i style="background:#f1e05a"></i>JavaScript</span><em>·</em><span>MIT License</span><em>·</em><span>更新于 2026-11-27</span></div>
+      <a class="sp-btn" href="https://github.com/BurgudZhao/mongolian-vertical-reader" target="_blank" rel="noopener">查看仓库 →</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- ==================== 视图 4：链接 ==================== -->
+<section class="view" id="view-links" data-view-panel="links">
+  <div class="sp-grid">
+
+    <a class="sp-card sp-link" href="index.html" data-go="home"><span class="num">01</span><span class="name">首页</span><span class="desc">回到一屏总览，看看今天的时间、天气与在做的事。</span><span class="arrow">→</span></a>
+    <a class="sp-card sp-link" href="index.html" data-go="about"><span class="num">02</span><span class="name">个人简介</span><span class="desc">关于我、最喜欢的句子，以及那张草原上的全身照。</span><span class="arrow">→</span></a>
+    <a class="sp-card sp-link" href="蒙古语语音教程/学习页面.html" target="_blank" rel="noopener"><span class="num">03</span><span class="name">语音教程</span><span class="desc">29 课 · 383 段语音与书写视频，从元音到拼读。</span><span class="arrow">↗</span></a>
+    <a class="sp-card sp-link" href="form_decoder_v3p/index.html" target="_blank" rel="noopener"><span class="num">04</span><span class="name">形态解码</span><span class="desc">form_decoder_v3p · 蒙古文单词图像还原文字与形态。</span><span class="arrow">↗</span></a>
+    <a class="sp-card sp-link" href="form_decoder_v3p/form_decoder_v3p.zip"><span class="num">05</span><span class="name">模型下载</span><span class="desc">离线包 · 含权重与代码，MIT 协议可自由使用。</span><span class="arrow">↓</span></a>
+    <a class="sp-card sp-link" href="license.html"><span class="num">06</span><span class="name">MIT 协议</span><span class="desc">本站与模型代码的开源许可说明。</span><span class="arrow">→</span></a>
+    <a class="sp-card sp-link" href="https://space.bilibili.com/3546895980955727" target="_blank" rel="noopener"><span class="num">07</span><span class="name">哔哩哔哩</span><span class="desc">偶尔发点蒙古语与代码相关的视频。</span><span class="arrow">↗</span></a>
+    <a class="sp-card sp-link" href="https://github.com/BurgudZhao" target="_blank" rel="noopener"><span class="num">08</span><span class="name">GitHub 主页</span><span class="desc">全部公开仓库与开源动态。</span><span class="arrow">↗</span></a>
+
+    <div class="sp-card sp-note">
+      <span class="sp-kicker">LINKS · 常用链接</span>
+      <p>草原很大，路都在脚下。<br>常用入口都在这里。</p>
+      <small>顶栏四个栏目都在同一个页面内切换，白天与黑夜一次切换全局生效。</small>
+      <a class="sp-btn" href="index.html" data-go="home">返回首页 →</a>
+    </div>
+
+  </div>
+</section>
 
 <!-- 页脚氛围层 -->
 <div class="focus" aria-hidden="true">
@@ -2143,7 +2496,7 @@ html.day .mist, html.day .mongol-deco{ display:none; }
 
   var cards = document.querySelectorAll(
     '.bento .profile, .bento .daily, .bento .links, .bento .now, ' +
-    '.bento .feature, .bento .tech-card'
+    '.bento .feature, .bento .tech-card, .sp-card'
   );
   var frame = null;
 
@@ -2208,11 +2561,64 @@ html.day .mist, html.day .mongol-deco{ display:none; }
   });
 
   getJSON(api).then(function (user) {
-    var reposEl = document.getElementById('ghRepos');
-    var followersEl = document.getElementById('ghFollowers');
-    if (reposEl && typeof user.public_repos === 'number') reposEl.textContent = user.public_repos;
-    if (followersEl && typeof user.followers === 'number') followersEl.textContent = user.followers;
-  }).catch(function () {});
+    var map = {
+      ghRepos: user.public_repos, spGhRepos: user.public_repos,
+      ghFollowers: user.followers, spGhFollowers: user.followers,
+      spGhFollowing: user.following
+    };
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && typeof map[id] === 'number') el.textContent = map[id];
+    });
+    var sync = document.getElementById('spGhSync');
+    if (sync) sync.textContent = '实时数据 · GitHub 公开 API';
+  }).catch(function () {
+    var sync = document.getElementById('spGhSync');
+    if (sync) sync.textContent = '静态快照 · GitHub 公开 API';
+  });
+})();
+
+/* ============================================================
+   单页视图切换：顶栏与页内链接都在同一个页面内切换，不跳转
+   ============================================================ */
+(function () {
+  'use strict';
+  var VIEWS = ['home', 'about', 'projects', 'links'];
+  var panels = document.querySelectorAll('.view[data-view-panel]');
+  var navs = document.querySelectorAll('[data-view]');
+  var gos = document.querySelectorAll('[data-go]');
+
+  function activate(name, updateHash) {
+    if (VIEWS.indexOf(name) === -1) name = 'home';
+    panels.forEach(function (p) {
+      p.classList.toggle('is-active', p.getAttribute('data-view-panel') === name);
+    });
+    navs.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-view') === name);
+    });
+    if (updateHash) {
+      try { history.replaceState(null, '', '#' + name); } catch (e) { /* file:// 下忽略 */ }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  navs.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!a.hasAttribute('data-view')) return;
+      e.preventDefault();
+      activate(a.getAttribute('data-view'), true);
+    });
+  });
+  gos.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      activate(a.getAttribute('data-go'), true);
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    activate((location.hash || '').replace('#', ''), false);
+  });
+  activate((location.hash || '').replace('#', '') || 'home', false);
 })();
 </script>
 </body>
