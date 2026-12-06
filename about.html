@@ -449,6 +449,213 @@ body{
   .mongol-deco{ font-size:52px; right:4px; letter-spacing:8px; opacity:.035; }
 }
 
+/* ============================================================
+   7. Bento 风格覆盖：个人简介也改成一屏磁贴
+   ============================================================ */
+.bento{ padding:26px 24px 100px; }
+.bento .topbar{
+  width:min(1520px, 100%);
+  margin:0 auto 16px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px;
+}
+.bento .brand{
+  display:flex; align-items:center; gap:9px;
+  text-decoration:none;
+  font-size:13.5px; font-weight:700; letter-spacing:.6px;
+  color:#e9f4ec; white-space:nowrap;
+}
+.bento .brand em{ font-style:normal; color:var(--a1); }
+.bento .brand-mark{
+  width:29px; height:29px;
+  display:grid; place-items:center;
+  border-radius:9px;
+  font-size:13px; font-weight:800; color:#07130c;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 8px 20px -8px rgba(78,201,138,.85);
+}
+.bento .topnav{
+  display:flex; align-items:center; gap:3px;
+  padding:5px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.065);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.bento .topnav a{
+  padding:7px 16px; border-radius:999px;
+  text-decoration:none; font-size:11.5px; letter-spacing:.6px;
+  color:#bed3c5; white-space:nowrap;
+  transition:color .25s, background .25s, box-shadow .25s;
+}
+.bento .topnav a:hover,
+.bento .topnav a.active{
+  color:#07130c;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 6px 16px -8px rgba(78,201,138,.95);
+}
+.bento .topbar .refresh{
+  width:32px; height:32px; border-radius:50%;
+}
+
+.bento .layout{
+  width:min(1520px, 100%);
+  padding:0;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  grid-template-rows:226px 226px 212px;
+  grid-template-areas:
+    "photo photo photo photo hero  hero  hero  hero  quote quote quote quote"
+    "photo photo photo photo about about about about quote quote quote quote"
+    "works works works works tags  tags  tags  tags  foot  foot  foot  foot";
+  gap:16px;
+  align-items:stretch;
+}
+.bento .content{ display:contents; }
+.bento .photo-side{ grid-area:photo; }
+.bento .hero{ grid-area:hero; }
+.bento .about-card{ grid-area:about; }
+.bento .quote-card{ grid-area:quote; }
+.bento .works-card{ grid-area:works; }
+.bento .tags-card{ grid-area:tags; }
+.bento .foot-card{ grid-area:foot; }
+
+/* 磁贴基底 + 光随鼠标 */
+.bento .photo-side,
+.bento .hero,
+.bento .block,
+.bento .foot-card{
+  position:relative;
+  min-width:0; min-height:0;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(12, 22, 16, .66);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.95),
+             inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(20px) saturate(1.25);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  overflow:hidden;
+}
+.bento .photo-side::before,
+.bento .hero::before,
+.bento .block::before,
+.bento .foot-card::before{
+  content:"";
+  position:absolute; inset:0; z-index:0;
+  pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%),
+              rgba(78,201,138,.18), transparent 64%);
+  opacity:0; transition:opacity .35s;
+}
+.bento .photo-side:hover::before,
+.bento .hero:hover::before,
+.bento .block:hover::before,
+.bento .foot-card:hover::before{ opacity:1; }
+.bento .photo-side > *,
+.bento .hero > *,
+.bento .block > *,
+.bento .foot-card > *{ position:relative; z-index:1; }
+
+/* 照片磁贴：左侧完整全身照，仍禁止下载 */
+.bento .photo-side{
+  position:relative; top:auto; height:auto;
+  padding:11px;
+  display:flex; align-items:center; justify-content:center;
+}
+.bento .photo{
+  height:100%; max-width:100%;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto;
+  border-radius:18px;
+}
+.bento .photo img{
+  max-height:100%;
+  max-width:100%;
+  width:auto; height:auto;
+  object-fit:contain;
+  pointer-events:none;
+  -webkit-user-drag:none;
+  user-drag:none;
+}
+
+/* 头部磁贴 */
+.bento .hero{ padding:22px 24px; }
+.bento .hero h1{ font-size:23px; letter-spacing:3px; }
+.bento .hero .role{ margin-top:8px; font-size:11.5px; letter-spacing:2.5px; }
+.bento .hero .meta{ margin-top:5px; font-size:10px; letter-spacing:1.2px; }
+.bento .hero .quote{
+  margin-top:14px; padding-left:12px;
+  font-size:12px; line-height:1.8;
+}
+
+/* 内容磁贴紧凑化 */
+.bento .block{ padding:18px 22px; }
+.bento .block h2{ font-size:10.5px; letter-spacing:3px; margin-bottom:12px; }
+.bento .block p{ font-size:10.5px; line-height:1.7; }
+.bento .block p + p{ margin-top:9px; }
+.bento .about-card p{ font-size:10.2px; line-height:1.68; }
+
+/* 引文磁贴 */
+.bento .quote-card .src{ font-size:10px; margin-top:-4px; margin-bottom:12px; }
+.bento .quote-card blockquote{ padding-left:14px; }
+.bento .quote-card blockquote p{ font-size:11.5px; line-height:1.8; }
+.bento .quote-card blockquote p + p{ margin-top:11px; }
+
+/* 在做的事磁贴 */
+.bento .works{ grid-template-columns:1fr 1fr; gap:8px; }
+.bento .works-card{ padding-top:14px; }
+.bento .work{ padding:8px 10px; border-radius:12px; }
+.bento .work-t{ font-size:11px; margin-bottom:3px; }
+.bento .work-d{ font-size:9px; line-height:1.5; }
+
+/* 关注磁贴 */
+.bento .tags{ gap:7px; }
+.bento .tag{ font-size:10px; padding:5px 11px; }
+
+/* 页脚磁贴 */
+.bento .foot-card{
+  margin:0; padding:18px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:12px; text-align:center;
+}
+.bento .contact{ padding:9px 18px; font-size:11.5px; }
+.bento .copy{ font-size:9.5px; }
+
+/* 固定签名在一屏内不显示 */
+.bento .signature{ display:none; }
+
+@media (max-width:1180px){
+  .bento .layout{
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    grid-template-rows:auto;
+    grid-template-areas:
+      "photo photo photo hero hero hero"
+      "photo photo photo about about about"
+      "quote quote quote quote quote quote"
+      "works works works tags tags tags"
+      "foot foot foot foot foot foot";
+  }
+  .bento .photo-side,
+  .bento .hero,
+  .bento .block,
+  .bento .foot-card{ min-height:240px; }
+  .bento .photo img{ max-height:420px; }
+}
+@media (max-width:900px){
+  .bento .layout{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+    grid-template-areas:
+      "photo" "hero" "about" "quote" "works" "tags" "foot";
+  }
+  .bento .topnav{ display:none; }
+  .bento .photo-side,
+  .bento .hero,
+  .bento .block,
+  .bento .foot-card{ min-height:0; }
+  .bento .photo img{ max-height:56vh; }
+}
+
 @media (prefers-reduced-motion:reduce){
   .back, .work, .contact, .refresh{ transition:none; }
   .back:hover, .work:hover{ transform:none; }
@@ -456,11 +663,34 @@ body{
 }
 </style>
 </head>
-<body>
+<body class="bento">
 <div class="bg"></div>
 <div class="scrim"></div>
 <div class="dawn"></div>
 <div class="mongol-deco" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</div>
+
+<!-- Bento 胶囊顶栏（与主页一致） -->
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="返回首页">
+    <span class="brand-mark">布</span>
+    <span>布日古德 <em>·</em> About</span>
+  </a>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="index.html">首页</a>
+    <a class="active" href="about.html">关于</a>
+    <a href="index.html#features">工具</a>
+    <a href="index.html#features">项目</a>
+    <a href="index.html#links">链接</a>
+  </nav>
+  <button class="refresh" id="refresh" type="button" title="强制刷新" aria-label="强制刷新">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+         stroke="currentColor" stroke-width="2.2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12a8 8 0 1 1-2.6-5.9"/>
+      <path d="M20 3.5V8h-4.5"/>
+    </svg>
+  </button>
+</header>
 
 <div class="layout">
 
@@ -474,18 +704,6 @@ body{
   <!-- 右：内容 -->
   <main class="content">
 
-    <div class="topbar">
-      <a class="back" href="index.html">← 返回主页</a>
-      <button class="refresh" id="refresh" type="button" title="强制刷新" aria-label="强制刷新">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-             stroke="currentColor" stroke-width="2.2"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 12a8 8 0 1 1-2.6-5.9"/>
-          <path d="M20 3.5V8h-4.5"/>
-        </svg>
-      </button>
-    </div>
-
     <header class="hero glass">
       <h1>布日古德</h1>
       <p class="role">草原儿女 · 赤诚之心</p>
@@ -493,14 +711,14 @@ body{
       <p class="quote">“把复杂留给代码，<br>把旷野留给人心。”</p>
     </header>
 
-    <section class="block glass">
+    <section class="block glass about-card">
       <h2>关于我</h2>
       <p>在呼伦贝尔长大。这里的冬天能把人脸刮疼，夏天的草能长到没过膝盖。草原上的时间不按小时算，按太阳、按羊群、按风来的方向算。</p>
       <p>学蒙古语是从字母开始的。那些竖着写的笔画，一笔一笔抄在本子上，抄到手指发酸。后来才明白，语言不是背下来的，是<em>听</em>出来的——所以把老师的声音留了下来，做成了那套语音教程。</p>
       <p>白天写代码，晚上看星星。相信复杂应该留给机器，简单应该留给人；也相信在城市里待久了，人总得回到一片旷野里去。</p>
     </section>
 
-    <section class="block glass quote-block">
+    <section class="block glass quote-block quote-card">
       <h2>最喜欢的句子</h2>
       <p class="src">艾平 · 鲁迅文学奖之夜 获奖感言</p>
       <blockquote>
@@ -511,7 +729,7 @@ body{
       </blockquote>
     </section>
 
-    <section class="block glass">
+    <section class="block glass works-card">
       <h2>在做的事</h2>
       <div class="works">
         <a class="work" href="蒙古语语音教程/学习页面.html">
@@ -529,7 +747,7 @@ body{
       </div>
     </section>
 
-    <section class="block glass">
+    <section class="block glass tags-card">
       <h2>关注</h2>
       <div class="tags">
         <span class="tag">蒙古语</span>
@@ -541,7 +759,7 @@ body{
       </div>
     </section>
 
-    <div class="foot">
+    <div class="foot foot-card">
       <a class="contact" href="https://space.bilibili.com/3546895980955727" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
              stroke="currentColor" stroke-width="2.1"
@@ -595,6 +813,37 @@ body{
     } else {
       go();
     }
+  });
+})();
+</script>
+
+<script>
+/* Bento 磁贴：光随鼠标 */
+(function () {
+  'use strict';
+  if (window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var cards = document.querySelectorAll(
+    '.bento .photo-side, .bento .hero, .bento .block, .bento .foot-card'
+  );
+  var frame = null;
+
+  cards.forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var x = ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%';
+      var y = ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%';
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        card.style.setProperty('--mx', x);
+        card.style.setProperty('--my', y);
+      });
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.removeProperty('--mx');
+      card.style.removeProperty('--my');
+    });
   });
 })();
 </script>
