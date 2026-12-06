@@ -497,6 +497,38 @@ body{
 .bento .topbar .refresh{
   width:32px; height:32px; border-radius:50%;
 }
+.bento .topright{
+  display:flex; align-items:center; gap:10px;
+}
+/* 黑白风格切换按钮 */
+.mono-toggle{
+  width:32px; height:32px;
+  flex:none;
+  display:grid; place-items:center;
+  padding:0;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);
+  cursor:pointer;
+  transition:border-color .25s, background .25s, transform .25s;
+}
+.mono-toggle:hover{
+  border-color:rgba(233,180,76,.7);
+  background:rgba(233,180,76,.12);
+  transform:rotate(18deg);
+}
+.mono-toggle .half{
+  width:15px; height:15px;
+  border-radius:50%;
+  background:linear-gradient(90deg, #0c0c0c 50%, #f2f2f2 50%);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+body.mono .mono-toggle{
+  border-color:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.16);
+}
+html.mono body{ filter:grayscale(1); }
 
 .bento .layout{
   width:min(1520px, 100%);
@@ -682,14 +714,19 @@ body{
     <a href="index.html#features">项目</a>
     <a href="index.html#links">链接</a>
   </nav>
-  <button class="refresh" id="refresh" type="button" title="强制刷新" aria-label="强制刷新">
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
-         stroke="currentColor" stroke-width="2.2"
-         stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 12a8 8 0 1 1-2.6-5.9"/>
-      <path d="M20 3.5V8h-4.5"/>
-    </svg>
-  </button>
+  <div class="topright">
+    <button class="refresh" id="refresh" type="button" title="强制刷新" aria-label="强制刷新">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+           stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12a8 8 0 1 1-2.6-5.9"/>
+        <path d="M20 3.5V8h-4.5"/>
+      </svg>
+    </button>
+    <button class="mono-toggle" id="monoToggle" type="button" title="切换黑白风格" aria-label="切换黑白风格" aria-pressed="false">
+      <span class="half" aria-hidden="true"></span>
+    </button>
+  </div>
 </header>
 
 <div class="layout">
@@ -818,6 +855,26 @@ body{
 </script>
 
 <script>
+/* 黑白风格切换：状态写入 localStorage，两页共享 */
+(function () {
+  'use strict';
+  var btn = document.getElementById('monoToggle');
+  if (!btn) return;
+  var on = false;
+  try { on = localStorage.getItem('mono') === '1'; } catch (e) {}
+  function apply() {
+    document.documentElement.classList.toggle('mono', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.title = on ? '切换回彩色风格' : '切换黑白风格';
+  }
+  apply();
+  btn.addEventListener('click', function () {
+    on = !on;
+    try { localStorage.setItem('mono', on ? '1' : '0'); } catch (e) {}
+    apply();
+  });
+})();
+
 /* Bento 磁贴：光随鼠标 */
 (function () {
   'use strict';

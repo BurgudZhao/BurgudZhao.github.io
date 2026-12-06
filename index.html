@@ -228,6 +228,16 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   background:linear-gradient(135deg, var(--a1), var(--a2));
   box-shadow:0 18px 40px -12px rgba(78,201,138,.7),
              inset 0 1px 0 rgba(255,255,255,.35);
+  overflow:hidden;
+}
+.avatar img{
+  display:block;
+  width:100%; height:100%;
+  object-fit:cover; object-position:50% 38%;
+  border-radius:50%;
+  pointer-events:none;
+  -webkit-user-drag:none;
+  user-select:none;
 }
 
 .profile h1{
@@ -1117,6 +1127,39 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   color:#cfe3d5;
   white-space:nowrap;
 }
+.bento .topright{
+  display:flex; align-items:center; gap:10px;
+}
+/* 黑白风格切换按钮 */
+.mono-toggle{
+  width:32px; height:32px;
+  flex:none;
+  display:grid; place-items:center;
+  padding:0;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);
+  cursor:pointer;
+  transition:border-color .25s, background .25s, transform .25s;
+}
+.mono-toggle:hover{
+  border-color:rgba(233,180,76,.7);
+  background:rgba(233,180,76,.12);
+  transform:rotate(18deg);
+}
+.mono-toggle .half{
+  width:15px; height:15px;
+  border-radius:50%;
+  background:linear-gradient(90deg, #0c0c0c 50%, #f2f2f2 50%);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+body.mono .mono-toggle{
+  border-color:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.16);
+}
+/* 整页黑白：gray 滤镜作用于 body，两页共用 localStorage 状态 */
+html.mono body{ filter:grayscale(1); }
 
 /* 一屏 Bento 网格 */
 .bento .app{
@@ -1415,14 +1458,17 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
     <a href="#features">项目</a>
     <a href="#links">链接</a>
   </nav>
-  <span class="topplace">呼伦贝尔 · 夜草原</span>
+  <span class="topplace" id="topplace">呼伦贝尔 · 夜草原</span>
+  <button class="mono-toggle" id="monoToggle" type="button" title="切换黑白风格" aria-label="切换黑白风格" aria-pressed="false">
+    <span class="half" aria-hidden="true"></span>
+  </button>
 </header>
 
 <div class="app">
 
   <!-- ==================== 左：个人信息 ==================== -->
   <aside class="profile glass" id="profile">
-    <div class="avatar">布</div>
+    <div class="avatar" role="img" aria-label="布日古德的照片"><img src="assets/avatar.jpg" alt="" draggable="false"></div>
     <h1>布日古德</h1>
     <p class="role">草原儿女</p>
     <p class="hint">赤诚之心</p>
@@ -1962,6 +2008,28 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 </script>
 
 <script>
+/* 黑白风格切换：状态写入 localStorage，两页共享 */
+(function () {
+  'use strict';
+  var btn = document.getElementById('monoToggle');
+  var place = document.getElementById('topplace');
+  if (!btn) return;
+  var on = false;
+  try { on = localStorage.getItem('mono') === '1'; } catch (e) {}
+  function apply() {
+    document.documentElement.classList.toggle('mono', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.title = on ? '切换回彩色风格' : '切换黑白风格';
+    if (place) place.textContent = on ? '呼伦贝尔 · 黑白' : '呼伦贝尔 · 夜草原';
+  }
+  apply();
+  btn.addEventListener('click', function () {
+    on = !on;
+    try { localStorage.setItem('mono', on ? '1' : '0'); } catch (e) {}
+    apply();
+  });
+})();
+
 /* Bento 磁贴：光随鼠标（只在支持 hover 且未开启减少动态时启用） */
 (function () {
   'use strict';
