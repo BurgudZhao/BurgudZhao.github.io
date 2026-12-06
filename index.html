@@ -30,7 +30,7 @@ body{
   font-family:"PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
   color:var(--ink);
   background:#060a08;
-  padding:44px 24px;
+  padding:44px 24px 100px;   /* 底部留白，避免固定签名/进度线压住最后一栏 */
   overflow-x:hidden;
 }
 
@@ -187,15 +187,15 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 }
 
 /* ============================================================
-   2. 三栏骨架
+   2. 四栏骨架：个人信息 / 日常 / 功能 / 常用链接
    ============================================================ */
 .app{
-  width:min(1340px, 100%);
+  width:min(1580px, 100%);
   margin:0 auto;
   display:grid;
-  grid-template-columns:300px 332px minmax(0, 1fr);
-  grid-template-areas:"profile daily content";
-  gap:24px;
+  grid-template-columns:292px 310px minmax(0, 1fr) 196px;
+  grid-template-areas:"profile daily content links";
+  gap:22px;
   align-items:start;
 }
 
@@ -831,15 +831,135 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 
 
 /* ============================================================
+   5b. 第四栏：常用链接导航
+   ============================================================ */
+.links{
+  grid-area:links;
+  position:sticky;
+  top:44px;
+  padding:26px 18px 20px;
+}
+.links-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.links-head::before{
+  content:"";
+  width:6px; height:6px;
+  border-radius:50%;
+  background:var(--a1);
+  box-shadow:0 0 10px rgba(78,201,138,.8);
+}
+.links-title{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  text-indent:1.8px;
+  color:#d9eddf;
+}
+.links-sub{
+  margin-top:7px;
+  font-size:10px;
+  letter-spacing:1.1px;
+  color:var(--sub);
+  opacity:.85;
+}
+.links-list{
+  display:grid;
+  gap:8px;
+  margin-top:18px;
+}
+.link-item{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 11px;
+  border-radius:11px;
+  text-decoration:none;
+  font-size:12px;
+  color:#d7e8da;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.035);
+  transition:transform .24s, border-color .24s, background .24s, box-shadow .24s;
+}
+.link-item .num{
+  flex:0 0 auto;
+  font-size:9.5px;
+  font-variant-numeric:tabular-nums;
+  color:var(--a1);
+  opacity:.8;
+}
+.link-item .txt{
+  flex:1 1 auto;
+  min-width:0;
+  white-space:nowrap;
+}
+.link-item .arrow{
+  flex:0 0 auto;
+  font-size:13px;
+  color:var(--a2);
+  opacity:.75;
+  transition:transform .24s, opacity .24s;
+}
+.link-item:hover{
+  transform:translateX(3px);
+  border-color:rgba(78,201,138,.52);
+  background:rgba(78,201,138,.11);
+  box-shadow:0 8px 20px -12px rgba(78,201,138,.85);
+}
+.link-item:hover .arrow{
+  transform:translateX(2px);
+  opacity:1;
+}
+.links-foot{
+  margin-top:18px;
+  padding-top:13px;
+  border-top:1px dashed rgba(255,255,255,.13);
+  font-size:10px;
+  line-height:1.75;
+  letter-spacing:.5px;
+  color:var(--sub);
+  opacity:.8;
+}
+
+/* ============================================================
    6. 响应式
    ============================================================ */
+/* 宽屏以下退化为三栏，链接导航移到页面底部成一行 */
+@media (max-width:1380px){
+  .app{
+    grid-template-columns:292px 310px minmax(0, 1fr);
+    grid-template-areas:
+      "profile daily content"
+      "links links links";
+  }
+  .profile, .daily{ position:static; }
+  /* 链接栏横跨整行，改为横向胶囊，不再挤压功能卡 */
+  .links{
+    position:static;
+    padding:20px 22px;
+  }
+  .links-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:14px;
+  }
+  .link-item{
+    flex:0 0 auto;
+    padding:9px 14px;
+  }
+  .links-foot{ margin-top:14px; }
+}
 /* 中屏：左+中 并排，功能区横跨整行；日常区内部转两列 */
 @media (max-width:1180px){
   .app{
-    grid-template-columns:300px minmax(0, 1fr);
+    grid-template-columns:292px minmax(0, 1fr);
     grid-template-areas:
       "profile daily"
-      "content content";
+      "content content"
+      "links links";
   }
   /* 两列布局下功能区横跨整行，若左/中栏仍 sticky，滚动时会被 3D 功能卡盖住 */
   .profile, .daily{ position:static; }
@@ -855,7 +975,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   body{ padding:28px 16px; }
   .app{
     grid-template-columns:1fr;
-    grid-template-areas:"profile" "daily" "content";
+    grid-template-areas:"profile" "daily" "content" "links";
     gap:22px;
   }
   .profile{
@@ -932,8 +1052,8 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion:reduce){
   .bg, .stars, .mist{ transition:none; transform:none; }
   .stars i, .mist-inner{ animation:none; }
-  .social a, .now-item{ transition:none; }
-  .social a:hover, .now-item:hover{ transform:none; }
+  .social a, .now-item, .link-item, .link-item .arrow{ transition:none; }
+  .social a:hover, .now-item:hover, .link-item:hover{ transform:none; }
   .feature{ transition:none; }
   .feature:nth-child(1), .feature:nth-child(2){ transform:none; }
   .feature:hover{ transform:none; }
@@ -1102,6 +1222,25 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
     </a>
     </div>
   </main>
+
+  <!-- ==================== 第四栏：常用链接导航 ==================== -->
+  <aside class="links glass" aria-label="常用链接导航">
+    <div class="links-head"><span class="links-title">LINKS · 常用链接</span></div>
+    <div class="links-sub">常用入口 · 一键直达</div>
+
+    <nav class="links-list">
+      <a class="link-item" href="index.html"><span class="num">01</span><span class="txt">首页</span><span class="arrow">→</span></a>
+      <a class="link-item" href="about.html"><span class="num">02</span><span class="txt">个人简介</span><span class="arrow">→</span></a>
+      <a class="link-item" href="蒙古语语音教程/学习页面.html"><span class="num">03</span><span class="txt">语音教程</span><span class="arrow">→</span></a>
+      <a class="link-item" href="form_decoder_v3p/index.html"><span class="num">04</span><span class="txt">形态解码</span><span class="arrow">→</span></a>
+      <a class="link-item" href="form_decoder_v3p/form_decoder_v3p.zip"><span class="num">05</span><span class="txt">模型下载</span><span class="arrow">↓</span></a>
+      <a class="link-item" href="license.html"><span class="num">06</span><span class="txt">MIT 协议</span><span class="arrow">→</span></a>
+      <a class="link-item" href="https://space.bilibili.com/3546895980955727" target="_blank" rel="noopener"><span class="num">07</span><span class="txt">哔哩哔哩</span><span class="arrow">↗</span></a>
+      <a class="link-item" href="https://github.com/BurgudZhao/BurgudZhao.github.io" target="_blank" rel="noopener"><span class="num">08</span><span class="txt">GitHub</span><span class="arrow">↗</span></a>
+    </nav>
+
+    <div class="links-foot">草原很大，路都在脚下。<br>常用入口都在这里。</div>
+  </aside>
 
 </div>
 
