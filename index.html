@@ -712,61 +712,86 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 }
 
 /* ============================================================
-   5. 功能卡：蒙古语语音教程
+   5. 瀑布 Coverflow：错落 + 3D 封面卡
    ============================================================ */
+.features{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:28px;
+  align-items:start;
+  perspective:1400px;
+  perspective-origin:50% 42%;
+  padding:22px 6px 78px;   /* 给倾斜、下沉与浮起留出空间 */
+}
+
 .feature{
+  position:relative;
   display:flex;
-  align-items:center;
-  gap:26px;
-  padding:24px;
+  flex-direction:column;
+  padding:0;
   border-radius:20px;
   text-decoration:none;
   color:inherit;
-  background:rgba(11, 18, 14, .62);
+  background:rgba(11, 18, 14, .72);
   border:1px solid rgba(255,255,255,.14);
-  border-top:2px solid rgba(78,201,138,.9);
-  box-shadow:0 24px 48px -24px rgba(0,0,0,.9),
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.95),
              inset 0 1px 0 rgba(255,255,255,.09);
   backdrop-filter:blur(14px) saturate(1.2);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);
-  transition:transform .3s, border-color .3s, box-shadow .3s;
+  overflow:hidden;
+  transition:transform .55s cubic-bezier(.2, .7, .2, 1),
+             border-color .45s, box-shadow .45s;
+  will-change:transform;
+}
+
+/* Coverflow 向内倾斜 + 瀑布错位（一张沉下去） */
+.feature:nth-child(1){
+  transform:rotateY(-7deg) translateY(0) translateZ(-12px);
+  transform-origin:right center;
+}
+.feature:nth-child(2){
+  transform:rotateY(7deg) translateY(52px) translateZ(-12px);
+  transform-origin:left center;
 }
 .feature:hover{
-  transform:translateY(-4px);
+  transform:rotateY(0) translateY(-8px) translateZ(52px);
   border-color:rgba(78,201,138,.62);
-  box-shadow:0 32px 64px -26px rgba(0,0,0,.95),
+  box-shadow:0 46px 84px -30px rgba(0,0,0,1),
              0 0 0 1px rgba(78,201,138,.3),
-             0 0 26px -2px rgba(78,201,138,.28),
-             inset 0 0 24px -12px rgba(78,201,138,.4);
+             0 0 34px -2px rgba(78,201,138,.3),
+             inset 0 0 30px -14px rgba(78,201,138,.42);
+  z-index:5;
 }
 
 .feature-cover{
-  width:168px; height:168px;
-  flex:none;
-  border-radius:16px;
+  width:100%;
+  aspect-ratio:1 / 1;
+  border-radius:0;
   overflow:hidden;
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 16px 34px -14px rgba(0,0,0,.85);
+  border:none;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  box-shadow:none;
 }
 .feature-cover img{
   display:block;
   width:100%; height:100%;
   object-fit:cover;
+  transition:transform .6s cubic-bezier(.2, .7, .2, 1);
 }
+.feature:hover .feature-cover img{ transform:scale(1.06); }
 
 .feature-body{
-  flex:1;
-  min-width:0;
+  padding:20px 20px 0;
 }
 .feature-body h3{
-  font-size:20px;
-  letter-spacing:2px;
+  font-size:18px;
+  letter-spacing:1.5px;
   font-weight:700;
   margin-bottom:9px;
 }
 .feature-body p{
-  font-size:12.5px;
-  line-height:1.85;
+  font-size:12px;
+  line-height:1.8;
   color:#c8dccd;
   margin-bottom:15px;
 }
@@ -786,13 +811,14 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 }
 
 .feature-go{
-  flex:none;
+  align-self:flex-start;
+  margin:16px 20px 20px;
   display:inline-flex;
   align-items:center;
   gap:7px;
-  padding:11px 22px;
+  padding:10px 20px;
   border-radius:12px;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:700;
   letter-spacing:1px;
   color:#07130c;
@@ -802,7 +828,6 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   transition:filter .25s;
 }
 .feature:hover .feature-go{ filter:brightness(1.08); }
-.feature + .feature{ margin-top:18px; }
 
 
 /* ============================================================
@@ -840,17 +865,43 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   .stats{ margin-top:22px; }
   .social{ margin-top:22px; }
 
-  .feature{
-    flex-wrap:wrap;
-    gap:16px;
-    padding:16px;
+  /* 窄屏：取消 3D 倾斜，改为普通瀑布堆叠 */
+  .features{
+    grid-template-columns:1fr;
+    gap:18px;
+    padding:8px 0 12px;
+    perspective:none;
   }
-  .feature-cover{ width:84px; height:84px; border-radius:13px; }
+  .feature,
+  .feature:nth-child(1),
+  .feature:nth-child(2){
+    transform:none;
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+  }
+  .feature:hover{ transform:translateY(-3px); }
+  .feature-cover{
+    width:96px; height:96px;
+    aspect-ratio:auto;
+    flex:0 0 96px;
+    border-radius:13px;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .feature-body{
+    padding:0;
+    flex:1 1 calc(100% - 108px);
+    min-width:0;
+  }
   .feature-body h3{ font-size:16px; letter-spacing:1px; margin-bottom:6px; }
   .feature-body p{ font-size:11.5px; margin-bottom:12px; }
   .feature-go{
+    flex:0 0 100%;
     width:100%;
     justify-content:center;
+    margin:2px 0 0;
     padding:10px;
   }
 }
@@ -882,7 +933,10 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   .social a, .now-item{ transition:none; }
   .social a:hover, .now-item:hover{ transform:none; }
   .feature{ transition:none; }
+  .feature:nth-child(1), .feature:nth-child(2){ transform:none; }
   .feature:hover{ transform:none; }
+  .feature-cover img{ transition:none; }
+  .feature:hover .feature-cover img{ transform:none; }
   .refresh.spin{ animation:none; }
   body.ambient-on .dawn,
   .ambient.on .eq i{ animation:none; }
@@ -1012,6 +1066,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 
     <p class="sec">FEATURES · 功能</p>
 
+    <div class="features">
     <a class="feature" href="蒙古语语音教程/学习页面.html" target="_blank" rel="noopener">
       <div class="feature-cover">
         <img src="蒙古语语音教程/封面.jpg" alt="蒙古语语音教程封面">
@@ -1043,6 +1098,7 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
       </div>
       <span class="feature-go">查看详情 →</span>
     </a>
+    </div>
   </main>
 
 </div>
