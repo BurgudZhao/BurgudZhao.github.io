@@ -841,6 +841,8 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
       "profile daily"
       "content content";
   }
+  /* 两列布局下功能区横跨整行，若左/中栏仍 sticky，滚动时会被 3D 功能卡盖住 */
+  .profile, .daily{ position:static; }
   .daily-body{
     display:grid;
     grid-template-columns:1fr 1fr;
