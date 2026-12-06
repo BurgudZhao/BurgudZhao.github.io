@@ -1382,6 +1382,71 @@ html.mono body{ filter:grayscale(1); }
 }
 .bento .tech-foot{ font-size:9.5px; color:var(--sub); letter-spacing:.4px; }
 
+/* GitHub 项目磁贴：账号信息 + 公开仓库 */
+.bento .github-card{ padding:13px 16px; }
+.bento .gh-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.bento .gh-title{ font-size:11px; letter-spacing:1.6px; color:#dff0e5; }
+.bento .gh-profile-link{
+  font-size:9.5px; color:var(--a1); text-decoration:none;
+  padding:3px 8px; border-radius:999px;
+  border:1px solid rgba(78,201,138,.3); background:rgba(78,201,138,.08);
+  transition:background .2s, border-color .2s;
+}
+.bento .gh-profile-link:hover{ background:rgba(78,201,138,.18); border-color:rgba(78,201,138,.55); }
+.bento .gh-user{
+  display:flex; align-items:center; gap:9px;
+  margin-top:8px; padding-bottom:7px;
+  border-bottom:1px solid rgba(255,255,255,.11);
+}
+.bento .gh-avatar{
+  width:30px; height:30px; flex:0 0 30px;
+  border-radius:50%; object-fit:cover;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.06);
+}
+.bento .gh-user-meta{ display:flex; flex-direction:column; min-width:0; }
+.bento .gh-user-meta b{ font-size:12px; color:#eaf6ee; line-height:1.3; }
+.bento .gh-user-meta span{ font-size:9px; color:var(--sub); line-height:1.4; }
+.bento .gh-user-meta em{ font-style:normal; opacity:.6; }
+.bento .gh-counts{
+  margin-left:auto; display:flex; gap:12px;
+  font-size:8.5px; color:var(--sub); text-align:center; white-space:nowrap;
+}
+.bento .gh-counts b{ display:block; font-size:13px; line-height:1.25; color:var(--a1); }
+.bento .gh-repos{
+  flex:1 1 auto; min-height:0;
+  display:flex; flex-direction:column; gap:4px;
+  margin-top:7px;
+}
+.bento .gh-repo{
+  display:flex; align-items:center; gap:8px;
+  padding:4px 9px; border-radius:9px;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.045);
+  transition:background .2s, border-color .2s, transform .2s;
+}
+.bento .gh-repo:hover{
+  background:rgba(78,201,138,.13);
+  border-color:rgba(78,201,138,.4);
+  transform:translateX(2px);
+}
+.bento .gh-repo-name{
+  font-size:10.5px; color:#dff0e5;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bento .gh-repo-meta{
+  margin-left:auto; font-size:9px; color:var(--sub); white-space:nowrap;
+}
+.bento .gh-repo-meta i{
+  display:inline-block; width:7px; height:7px;
+  border-radius:50%; margin-right:4px;
+  background:var(--a2); vertical-align:middle;
+}
+.bento .gh-repo-meta em{ font-style:normal; opacity:.6; }
+.bento .gh-arrow{ font-size:10px; color:var(--a1); }
+.bento .gh-foot{ display:none; }
+
 /* 底部氛围层不参与一屏布局 */
 .bento .focus,
 .bento .signature{ display:none; }
@@ -1454,8 +1519,7 @@ html.mono body{ filter:grayscale(1); }
   <nav class="topnav" aria-label="页面导航">
     <a class="active" href="#profile">首页</a>
     <a href="about.html">关于</a>
-    <a href="#features">工具</a>
-    <a href="#features">项目</a>
+    <a href="#projects">项目</a>
     <a href="#links">链接</a>
   </nav>
   <span class="topplace" id="topplace">呼伦贝尔 · 夜草原</span>
@@ -1627,25 +1691,47 @@ html.mono body{ filter:grayscale(1); }
       <a class="link-item" href="form_decoder_v3p/form_decoder_v3p.zip"><span class="num">05</span><span class="txt">模型下载</span><span class="arrow">↓</span></a>
       <a class="link-item" href="license.html"><span class="num">06</span><span class="txt">MIT 协议</span><span class="arrow">→</span></a>
       <a class="link-item" href="https://space.bilibili.com/3546895980955727" target="_blank" rel="noopener"><span class="num">07</span><span class="txt">哔哩哔哩</span><span class="arrow">↗</span></a>
-      <a class="link-item" href="https://github.com/BurgudZhao/BurgudZhao.github.io" target="_blank" rel="noopener"><span class="num">08</span><span class="txt">GitHub</span><span class="arrow">↗</span></a>
+      <a class="link-item" href="https://github.com/BurgudZhao" target="_blank" rel="noopener"><span class="num">08</span><span class="txt">GitHub 主页</span><span class="arrow">↗</span></a>
     </nav>
 
     <div class="links-foot">草原很大，路都在脚下。<br>常用入口都在这里。</div>
   </aside>
 
-  <!-- ==================== Bento 装饰卡：技术星图 ==================== -->
-  <aside class="tech-card glass" aria-label="技术星图">
-    <div class="tech-title">SIGNALS · 草原信号</div>
-    <div class="tech-sub">代码、语言与旷野</div>
-    <div class="tech-orbit" aria-hidden="true">
-      <span class="orbit o1">ᠮ</span>
-      <span class="orbit o2">&lt;/&gt;</span>
-      <span class="orbit o3">AI</span>
-      <span class="orbit o4">语</span>
-      <span class="orbit o5">π</span>
-      <span class="orbit o6">◎</span>
+  <!-- ==================== Bento 磁贴：GitHub 项目 ==================== -->
+  <aside class="tech-card glass github-card" id="projects" aria-label="GitHub 项目与账号信息">
+    <div class="gh-head">
+      <span class="gh-title">GITHUB · 项目</span>
+      <a class="gh-profile-link" href="https://github.com/BurgudZhao" target="_blank" rel="noopener">我的主页 ↗</a>
     </div>
-    <div class="tech-foot">把复杂留给代码，把旷野留给人心</div>
+    <div class="gh-user">
+      <img class="gh-avatar" src="https://avatars.githubusercontent.com/u/240466632?v=4" alt="BurgudZhao 的 GitHub 头像" referrerpolicy="no-referrer">
+      <div class="gh-user-meta">
+        <b>BurgudZhao</b>
+        <span>Burgud <em>·</em> 2025 年加入 GitHub</span>
+      </div>
+      <div class="gh-counts">
+        <span><b id="ghRepos">3</b>公开项目</span>
+        <span><b id="ghFollowers">0</b>关注者</span>
+      </div>
+    </div>
+    <div class="gh-repos" id="ghReposList">
+      <a class="gh-repo" href="https://github.com/BurgudZhao/BurgudZhao.github.io" target="_blank" rel="noopener">
+        <span class="gh-repo-name">BurgudZhao.github.io</span>
+        <span class="gh-repo-meta"><i style="background:#e34c26"></i>HTML <em>·</em> ★ 1</span>
+        <span class="gh-arrow">↗</span>
+      </a>
+      <a class="gh-repo" href="https://github.com/BurgudZhao/mongolian-learning" target="_blank" rel="noopener">
+        <span class="gh-repo-name">mongolian-learning</span>
+        <span class="gh-repo-meta"><i style="background:#41b883"></i>Vue <em>·</em> ★ 1</span>
+        <span class="gh-arrow">↗</span>
+      </a>
+      <a class="gh-repo" href="https://github.com/BurgudZhao/mongolian-vertical-reader" target="_blank" rel="noopener">
+        <span class="gh-repo-name">mongolian-vertical-reader</span>
+        <span class="gh-repo-meta"><i style="background:#f1e05a"></i>JavaScript <em>·</em> ★ 0</span>
+        <span class="gh-arrow">↗</span>
+      </a>
+    </div>
+    <div class="gh-foot" id="ghStatus">公开项目快照 · 加载时尝试获取实时数据</div>
   </aside>
 
 </div>
@@ -2058,6 +2144,56 @@ html.mono body{ filter:grayscale(1); }
       card.style.removeProperty('--my');
     });
   });
+})();
+
+/* GitHub 项目：优先读取公开 API，失败时保留静态快照 */
+(function () {
+  'use strict';
+  var list = document.getElementById('ghReposList');
+  if (!list) return;
+  var statusEl = document.getElementById('ghStatus');
+  var api = 'https://api.github.com/users/BurgudZhao';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function getJSON(url) {
+    return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' }, cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+  }
+
+  var langColors = {
+    HTML: '#e34c26', Vue: '#41b883', JavaScript: '#f1e05a',
+    TypeScript: '#3178c6', Python: '#3572A5', CSS: '#563d7c'
+  };
+
+  getJSON(api + '/repos?sort=updated&per_page=3').then(function (repos) {
+    if (!Array.isArray(repos) || !repos.length) return;
+    list.innerHTML = repos.slice(0, 3).map(function (repo) {
+      var lang = repo.language || 'Other';
+      var color = langColors[lang] || '#8fa89a';
+      return '<a class="gh-repo" href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">' +
+        '<span class="gh-repo-name">' + esc(repo.name) + '</span>' +
+        '<span class="gh-repo-meta"><i style="background:' + color + '"></i>' + esc(lang) +
+        ' <em>·</em> ★ ' + (repo.stargazers_count | 0) + '</span>' +
+        '<span class="gh-arrow">↗</span></a>';
+    }).join('');
+    if (statusEl) statusEl.textContent = '实时数据 · GitHub 公开 API';
+  }).catch(function () {
+    if (statusEl) statusEl.textContent = '静态快照 · GitHub 公开 API';
+  });
+
+  getJSON(api).then(function (user) {
+    var reposEl = document.getElementById('ghRepos');
+    var followersEl = document.getElementById('ghFollowers');
+    if (reposEl && typeof user.public_repos === 'number') reposEl.textContent = user.public_repos;
+    if (followersEl && typeof user.followers === 'number') followersEl.textContent = user.followers;
+  }).catch(function () {});
 })();
 </script>
 </body>
