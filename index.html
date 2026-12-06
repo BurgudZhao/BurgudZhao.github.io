@@ -1130,8 +1130,8 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
 .bento .topright{
   display:flex; align-items:center; gap:10px;
 }
-/* 黑白风格切换按钮 */
-.mono-toggle{
+/* 白天 / 黑夜主题切换按钮 */
+.theme-toggle{
   width:32px; height:32px;
   flex:none;
   display:grid; place-items:center;
@@ -1142,24 +1142,31 @@ body.ambient-on .dawn{ animation:dawnBreath 9s ease-in-out infinite alternate; }
   cursor:pointer;
   transition:border-color .25s, background .25s, transform .25s;
 }
-.mono-toggle:hover{
+.theme-toggle:hover{
   border-color:rgba(233,180,76,.7);
   background:rgba(233,180,76,.12);
   transform:rotate(18deg);
 }
-.mono-toggle .half{
-  width:15px; height:15px;
-  border-radius:50%;
-  background:linear-gradient(90deg, #0c0c0c 50%, #f2f2f2 50%);
-  border:1px solid rgba(255,255,255,.35);
-  box-shadow:0 1px 4px rgba(0,0,0,.5);
+.theme-toggle svg{ width:16px; height:16px; }
+.theme-toggle .icon-moon{ display:none; }
+html.day .theme-toggle .icon-sun{ display:none; }
+html.day .theme-toggle .icon-moon{ display:block; }
+html.day .theme-toggle{
+  border-color:rgba(30,70,45,.3);
+  background:rgba(30,70,45,.08);
 }
-body.mono .mono-toggle{
-  border-color:rgba(255,255,255,.55);
-  background:rgba(255,255,255,.16);
+/* 白天主题：背景放在根元素，body 反色得到浅色卡片；两页共用 localStorage */
+html.day{
+  background:linear-gradient(180deg, #c9e2ea 0%, #e4f0df 46%, #f4e9c7 100%);
 }
-/* 整页黑白：gray 滤镜作用于 body，两页共用 localStorage 状态 */
-html.mono body{ filter:grayscale(1); }
+html.day body{
+  min-height:100vh;
+  background:transparent;
+  filter:invert(1) hue-rotate(180deg);
+}
+html.day img{ filter:invert(1) hue-rotate(180deg); }
+html.day .bg, html.day .scrim, html.day .dawn, html.day .stars,
+html.day .mist, html.day .mongol-deco{ display:none; }
 
 /* 一屏 Bento 网格 */
 .bento .app{
@@ -1523,8 +1530,14 @@ html.mono body{ filter:grayscale(1); }
     <a href="#links">链接</a>
   </nav>
   <span class="topplace" id="topplace">呼伦贝尔 · 夜草原</span>
-  <button class="mono-toggle" id="monoToggle" type="button" title="切换黑白风格" aria-label="切换黑白风格" aria-pressed="false">
-    <span class="half" aria-hidden="true"></span>
+  <button class="theme-toggle" id="themeToggle" type="button" title="切换到白天" aria-label="切换到白天" aria-pressed="false">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/>
+    </svg>
   </button>
 </header>
 
@@ -2094,24 +2107,25 @@ html.mono body{ filter:grayscale(1); }
 </script>
 
 <script>
-/* 黑白风格切换：状态写入 localStorage，两页共享 */
+/* 白天 / 黑夜主题切换：状态写入 localStorage，两页共享 */
 (function () {
   'use strict';
-  var btn = document.getElementById('monoToggle');
+  var btn = document.getElementById('themeToggle');
   var place = document.getElementById('topplace');
   if (!btn) return;
-  var on = false;
-  try { on = localStorage.getItem('mono') === '1'; } catch (e) {}
+  var day = false;
+  try { day = localStorage.getItem('theme') === 'day'; } catch (e) {}
   function apply() {
-    document.documentElement.classList.toggle('mono', on);
-    btn.setAttribute('aria-pressed', String(on));
-    btn.title = on ? '切换回彩色风格' : '切换黑白风格';
-    if (place) place.textContent = on ? '呼伦贝尔 · 黑白' : '呼伦贝尔 · 夜草原';
+    document.documentElement.classList.toggle('day', day);
+    btn.setAttribute('aria-pressed', String(day));
+    btn.title = day ? '切换到黑夜' : '切换到白天';
+    btn.setAttribute('aria-label', btn.title);
+    if (place) place.textContent = day ? '呼伦贝尔 · 白天草原' : '呼伦贝尔 · 夜草原';
   }
   apply();
   btn.addEventListener('click', function () {
-    on = !on;
-    try { localStorage.setItem('mono', on ? '1' : '0'); } catch (e) {}
+    day = !day;
+    try { localStorage.setItem('theme', day ? 'day' : 'night'); } catch (e) {}
     apply();
   });
 })();
